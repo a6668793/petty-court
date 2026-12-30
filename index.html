@@ -44,7 +44,7 @@ h1{margin:0;font-size:clamp(44px,9vmin,72px);line-height:1.05;font-weight:400;le
 @media(max-width:899px){#ppl{top:134px}}
 @media(min-width:1000px){#more{left:auto;right:12px;bottom:12px}}
 @media(max-width:640px) and (max-height:720px){html #lobby header{padding-top:12px;text-align:left}#lobby header h1{font-size:34px}#lobby header p{font-size:14px;margin-top:4px}}
-@media(max-width:640px){.sheet textarea{min-height:60px}.sheet label,.sheet legend{margin-top:8px}#dForm .row{position:sticky;bottom:-22px;background:var(--paper);padding:10px 0;flex-wrap:nowrap}#dForm .row button{flex:1 1 0;padding:8px 6px}#more{bottom:92px}#nt{bottom:150px}}
+@media(max-width:640px){.sheet textarea{min-height:60px}.sheet label,.sheet legend{margin-top:8px}#dForm .row{position:sticky;bottom:-22px;background:var(--paper);padding:10px 0;flex-wrap:nowrap}#dForm .row button{flex:1 1 0;padding:8px 6px}#more{bottom:92px}#nt{bottom:136px;padding:7px 14px;font-size:15px}}
 #bBoard{position:absolute;left:0;top:0;pointer-events:auto;background:var(--paper);min-height:44px;padding:2px 10px;border-radius:12px;font-size:15px;box-shadow:0 3px 0 rgba(58,29,18,.3)}
 #tools{position:fixed;right:12px;top:12px;display:flex;gap:8px;z-index:4}
 #tools button{padding:6px 14px;font-size:15px}
@@ -58,7 +58,7 @@ h1{margin:0;font-size:clamp(44px,9vmin,72px);line-height:1.05;font-weight:400;le
   <button class="door blue" id="dJury" hidden><b>當陪審團</b><small>馬上開庭</small></button>
   <button id="bBoard" hidden>布告欄</button>
   <div id="more"><button class="plain" id="bDay">今日一案</button><button class="plain" id="bLive">真人法庭</button></div>
-  <footer>點一扇門，或用方向鍵走進去。案件為編寫的示範，單人模式的陪審員都是電腦。<button id="bVer">v1.6.0</button></footer>
+  <footer>點一扇門，或用方向鍵走進去。案件為編寫的示範，單人模式的陪審員都是電腦。<button id="bVer">v1.7.0</button></footer>
 </div>
 <div id="tools"><button class="plain" id="bLog">我的紀錄</button><button class="plain" id="bSnd" aria-pressed="true">聲音開</button><button class="plain" id="bOut" hidden>離開</button></div>
 
@@ -66,7 +66,7 @@ h1{margin:0;font-size:clamp(44px,9vmin,72px);line-height:1.05;font-weight:400;le
 #court{position:fixed;inset:0;pointer-events:none}
 #court>*{pointer-events:auto}
 #cap{position:absolute;left:12px;top:12px;max-width:min(430px,calc(100% - 200px));background:var(--paper);border-radius:16px;padding:10px 16px}
-#cap{pointer-events:auto;text-align:left}#cap.slim{width:auto;cursor:pointer}#cap.slim small,#cap.slim p{display:none}#cap.slim h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}#cap small{font-size:14px}#cap h2{margin:0;font-size:clamp(19px,3.4vmin,26px);line-height:1.25;font-weight:400}
+#cap{pointer-events:auto;text-align:left}#cap.slim{width:auto;cursor:pointer}#cap.slim small,#cap.slim p{display:none}#cap.slim h2{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:17px;line-height:1.25}#cap small{font-size:14px}#cap h2{margin:0;font-size:clamp(19px,3.4vmin,26px);line-height:1.25;font-weight:400}
 #cap p{margin:4px 0 0;font-size:15px;line-height:1.45}
 #tally{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(520px,calc(100% - 24px));pointer-events:none;color:#fff;text-align:center}
 #tally div{padding:8px 14px;font-size:18px;display:flex;justify-content:space-between;align-items:center;height:56px}
@@ -85,6 +85,7 @@ h1{margin:0;font-size:clamp(44px,9vmin,72px);line-height:1.05;font-weight:400;le
 #bSign:disabled{opacity:.55;cursor:default}
 #dots{display:flex;gap:4px}#dots i{width:10px;height:10px;border-radius:50%;background:#fff}#dots i.off{background:none;box-shadow:inset 0 0 0 2px #fff}
 .tag{position:absolute;left:0;top:0;font-size:14px;line-height:1.3;background:var(--ink);color:#fff;border-radius:8px;padding:3px 8px;white-space:nowrap;pointer-events:none!important}
+.tag.pal{background:var(--paper);color:var(--ink);font-size:13px;padding:1px 7px}
 .sgn{position:absolute;left:0;top:0;background:var(--paper);border:3px solid var(--red);border-radius:10px;padding:3px 9px;font-size:15px;line-height:1.3;white-space:nowrap;pointer-events:none!important}
 .sgn::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:16px;margin-left:-2px;background:var(--wood)}
 .sgn.b{border-color:var(--blue)}.sgn.mine{z-index:2;background:var(--ink);color:#fff;font-size:18px}
@@ -92,10 +93,20 @@ h1{margin:0;font-size:clamp(44px,9vmin,72px);line-height:1.05;font-weight:400;le
 #wipe{position:fixed;inset:0;background:var(--red);transform:translateY(-101%);transition:transform .38s ease-in;z-index:8;pointer-events:none}
 #wipe.on{transform:none}
 @media(min-width:900px){#ctl{grid-template-columns:minmax(0,1fr) minmax(0,360px) minmax(0,1fr);align-items:center}#act{grid-column:1;grid-row:1}#sides{grid-column:2;grid-row:1}#emo{grid-column:2;grid-row:1}#cap.slim{max-width:250px}}
-@media(max-width:899px){#tally{top:66px}#cap.slim{max-width:calc(100% - 176px);padding:8px 14px}}
+@media(max-width:899px){#tally{top:66px}#cap.slim{max-width:calc(100% - 176px);padding:5px 12px;min-height:44px;display:flex;align-items:center}}
 @media(max-width:640px){#lobby header{padding-top:72px}#cap:not(.slim){top:66px;max-width:none;right:12px}#say{width:calc(100% - 24px);font-size:17px;padding:9px 16px}}
 #say{pointer-events:auto}
 </style>
+<style>
+@media(max-height:480px) and (orientation:landscape){
+#lobby header{padding:10px 16px 0;text-align:left}#lobby header h1{font-size:36px}#lobby header p{font-size:14px;margin-top:4px}
+#lobby footer{left:12px;transform:none;max-width:46%;font-size:13px;text-align:left}#more{left:auto;right:12px;bottom:12px}.door{width:150px;padding:6px 8px}.door b{font-size:18px}.door small{font-size:13px}
+#tally{top:8px;left:50%;transform:translateX(-50%);width:min(340px,44%)}#tally div{height:42px;padding:4px 14px;font-size:15px}#tally div b{font-size:24px}#tally time{width:52px;height:52px;font-size:26px}
+#cap,#cap:not(.slim){top:8px;left:12px;right:auto;max-width:27%}#cap.slim{max-width:24%}#say{width:25%;font-size:15px;padding:8px 14px}#ppl{top:60px}
+#ctl{grid-template-columns:156px 1fr 156px;justify-content:stretch;align-items:end;gap:8px;bottom:10px}#act,#sides{display:contents}
+#bSign{grid-area:1/1;font-size:15px;padding:6px;gap:6px;width:156px}#bEdit{grid-area:1/3;justify-self:start}#skip{grid-area:1/3;justify-self:end}#goA{grid-area:2/1;width:156px}#goB{grid-area:2/3;width:156px}#emo{grid-area:2/2}
+#act[hidden]>*,#sides[hidden]>*{display:none}html #dVer{place-items:center end}html #dVer .sheet{width:min(400px,56%)}html .sheet{padding:14px 20px}html #ver h2{font-size:21px;padding-right:96px}html #stamp{font-size:20px;border-width:3px;padding:6px 9px}html #bar{height:32px;margin:8px 0}html #vS{font-size:17px;margin:8px 0}html #vNote{font-size:14px}html #ver .row{margin-top:10px}
+}</style>
 <div id="court" hidden>
   <section id="cap" title="點一下看案情"><small id="cKind"></small><h2 id="cT"></h2><p id="cW"></p></section>
   <div id="tally" hidden aria-live="off"><div><span id="lA"></span><b id="nA">0</b></div><time id="sec">12</time><div><b id="nB">0</b><span id="lB"></span></div></div>
@@ -169,9 +180,10 @@ fieldset{border:0;padding:0;margin:0}
 <div class="dlg" id="dBoard" hidden><div class="sheet"><h2>布告欄</h2><h3>等待開庭</h3><div id="pWait"></div><h3>最近的判決</h3><p id="pSum"></p><div id="pDone"></div><div class="row"><button class="blue" data-close>關閉</button></div></div></div>
 <div class="dlg" id="dRoom" hidden><div class="sheet"><h2>真人法庭</h2><p>免登入，每 38 秒開一案，真人和電腦陪審員同場表決。</p>
   <h3>公開法庭</h3><p>和正在線上的人一起審，舉牌只能選現成的句子。</p><div class="row"><button class="blue" id="rPub">進入公開法庭</button></div>
-  <h3>朋友法庭</h3><p>開一間新的，把連結傳給朋友，舉牌可以自己寫。</p><div class="row"><button class="red" id="rNew">開一間朋友法庭</button></div>
+  <h3>朋友法庭</h3><p>開一間新的，把連結傳給朋友，舉牌可以自己寫。</p><label for="rNick">你的暱稱（可不填，最多 6 字，只在朋友法庭顯示）</label><input type="text" id="rNick" maxlength="6"><p id="rErr" role="alert" style="color:#b3261a"></p><div class="row"><button class="red" id="rNew">開一間朋友法庭</button></div>
   <p>測試版透過公共轉接站連線，位置、動作和牌子上的字並未加密，請不要寫個人資料。</p><div class="row"><button class="plain" data-close>返回</button></div></div></div>
-<div class="dlg" id="dInfo" hidden><div class="sheet"><h2>小事法庭 v1.6.0</h2><p>2026 年 12 月 30 日更新</p>
+<div class="dlg" id="dInfo" hidden><div class="sheet"><h2>小事法庭 v1.7.0</h2><p>2026 年 12 月 30 日更新</p>
+  <h3>v1.7.0 更順、更好懂</h3><p>手機橫拿也能玩，太慢時自動降低畫質。新增新手提示、棄權提醒，朋友法庭可以取暱稱。</p>
   <h3>v1.6.0 免登入同場</h3><p>獨立網站版任何人都能進真人法庭，也能開朋友法庭，用連結邀請。</p>
   <h3>v1.5.0 法院廣場</h3><p>布告欄可以挑案件、看最近判決和重審。囚車會載著最近被判紅方勝的證物經過，還有鴿子和珍奶攤。</p>
   <h3>v1.4.0 真人同場</h3><p>真人法庭每 38 秒開一案，可以看到其他人跑位和舉牌。今日一案每天換題，統計真人選了哪一邊。</p>
@@ -241,6 +253,7 @@ CASES.push(...[
 /* ---------- 紀錄 ---------- */
 const KEY='petty-court-1';let S={n:0,min:0,tix:1,mine:[],seen:[],snd:1,ia:0,ib:0,ea:0,eb:0,sg:0,log:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+{const D={n:0,min:0,tix:1,ia:0,ib:0,ea:0,eb:0,sg:0};for(const k in D)if(!Number.isFinite(S[k])||S[k]<0)S[k]=D[k];const ok=v=>v&&typeof v==='object'&&KIND[v.k]&&typeof v.t==='string';S.mine=Array.isArray(S.mine)?S.mine.filter(ok):[];S.log=Array.isArray(S.log)?S.log.filter(ok):[];S.seen=Array.isArray(S.seen)?S.seen:[];S.nick=typeof S.nick==='string'?S.nick.slice(0,6):''}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const RANK=[[0,'路人'],[3,'見習陪審員'],[8,'正式陪審員'],[15,'首席陪審員'],[30,'大法官']];
 const rank=()=>RANK.findLastIndex?RANK.findLastIndex(r=>S.n>=r[0]):RANK.filter(r=>S.n>=r[0]).length-1;
@@ -337,7 +350,7 @@ function paperUI(){notice.papers.children.slice().forEach(m=>{m.removeFromParent
 const van=(()=>{const g=grp(M(P(box(2.7,.55,1.2,.16),'#fffaf0',0,.55,0),P(box(1,.75,1.1,.16),'#fffaf0',.72,1.05,0),P(box(.5,.45,1.13,.06),'#9fdcf0',.72,1.12,0),P(box(.08,.45,.85,.03),'#9fdcf0',1.23,1.12,0),P(box(2.72,.16,1.23,.05),'#2456cc',0,.52,0),P(sp(.1),'#ffd05a',1.36,.62,.38),P(sp(.1),'#ffd05a',1.36,.62,-.38),...[-.8,.8].flatMap(x=>[-.55,.55].flatMap(z=>[P(cy(.27,.27,.2,16),'#2b1712',x,.28,z,1.57),P(cy(.12,.12,.22,10),'#fff1d2',x,.28,z,1.57)])),
   P(box(1.45,.08,1.1,.03),'#3a1d12',-.55,.85,0),P(box(1.45,.08,1.1,.03),'#3a1d12',-.55,1.95,0),...[-1.22,-.98,-.74,-.5,-.26,-.02,.12].flatMap(x=>[-.5,.5].map(z=>P(cy(.03,.03,1.05,6),'#5a3020',x,1.4,z)))));
   const L=[-1,1].map(i=>{const m=new T.Mesh(new T.BoxGeometry(.2,.16,.42),new T.MeshBasicMaterial({color:i<0?'#d93a2b':'#2456cc'}));m.position.set(.72,1.5,i*.23);return m});const hold=grp();hold.position.set(-.55,.9,0);g.add(...L,hold);g.position.set(-14,.02,4.15);lobby.add(g);return{g,L,hold,dir:1,wait:1.2,siren:0,name:'',honk:0}})();
-const wipeObj=o=>{o.removeFromParent();o.traverse(q=>{q.geometry?.dispose();if(q.material&&q.material!==MAT){q.material.map?.dispose();q.material.dispose()}})};
+function wipeObj(o){o.removeFromParent();o.traverse(q=>{q.geometry?.dispose();if(q.material&&q.material!==MAT){q.material.map?.dispose();q.material.dispose()}})}
 function loadVan(){van.hold.children.slice().forEach(wipeObj);const g=S.log.find(v=>v.w<0);van.name=g?g.t:'';if(g){const e=evidence({o:g.o,txt:g.x});e.scale.setScalar(.45);van.hold.add(e)}
   if(fresh&&S.log[0]?.w<0){van.wait=.5;van.g.position.x=-van.dir*(W/H<.8?6.5:11);van.siren=2.6}fresh=false}
 const birds=Array.from({length:5},(_,i)=>{const w=x=>{const m=M(P(sp(.13,8,6),'#a9b4c4',x*.1,0,0,0,0,0,1.3,.25,.8));m.position.set(x*.08,.24,0);return m},A=[w(-1),w(1)],g=grp(M(P(sp(.16,10,8),'#c3ccd9',0,.2,0,0,0,0,.9,.85,1.25),P(sp(.1,8,6),'#7d8ba3',0,.36,.15),P(new T.ConeGeometry(.03,.09,5),'#f28c28',0,.35,.27,1.57),P(sp(.02,5,4),'#2b1712',-.06,.39,.22),P(sp(.02,5,4),'#2b1712',.06,.39,.22)),...A);const b={g,A,x:R(-1.1,1.1),z:R(.2,1.5),f:0,ph:R(0,6)};g.position.set(b.x,0,b.z);g.rotation.y=R(0,6);lobby.add(g);return b});
@@ -424,14 +437,14 @@ let npcs=ALL,live=null;const boss=()=>!live||live.host,rem=()=>live?[...live.rem
 let me;const buildMe=()=>{const old=me,r=rank();me=person({skin:'#ffd9b8',cloth:r>2?'#3a1d12':'#ffd05a',hair:'#5a3020',hat:r>0?6:0});me.sp=4.6;
   me.sign={visible:false};const rg=new T.Mesh(new T.RingGeometry(.4,.55,32),new T.MeshBasicMaterial({color:'#fff'}));rg.rotation.x=-Math.PI/2;rg.position.y=.045;me.g.add(rg);me.ring=rg;
   const a=M(P(new T.ConeGeometry(.15,.26,4),'#3a1d12',0,0,0,Math.PI),P(new T.ConeGeometry(.1,.18,4),'#fff',0,.01,.0,Math.PI));a.castShadow=false;me.g.add(a);me.arrow=a;
-  if(old){me.g.position.copy(old.g.position);me.tx=old.tx;me.tz=old.tz;old.g.removeFromParent()}};
+  if(old){me.g.position.copy(old.g.position);me.tx=old.tx;me.tz=old.tz;wipeObj(old.g)}};
 buildMe();
 const conf=new T.InstancedMesh(new T.PlaneGeometry(.17,.1),new T.MeshBasicMaterial({side:T.DoubleSide}),160),cd=[],O=new T.Object3D();conf.visible=false;conf.frustumCulled=false;court.add(conf);
 for(let i=0;i<160;i++){conf.setColorAt(i,new T.Color(pick(['#d93a2b','#2456cc','#fffaf0','#ef7fa5','#f28c28'])));cd.push({})}
 const boom=()=>{if(calm)return;cd.forEach(c=>Object.assign(c,{x:R(-5,5),y:R(5,10),z:R(-3,5),v:R(1.6,3),a:R(0,6),w:R(2,7)}));conf.visible=true};
 
 /* ---------- 流程 ---------- */
-let mode='lobby',phase='',pt=0,left=0,used=[],myTxt='',custom='',tix3=3,won=0,npcT=0,zoom=1,snap=null,beat=0,sideWas=0,cur=null,ev=null,lines=[],li=0,secs=12,keys={},shake=0,evV=0,busy=false,lastTick=0,signCd=0,queue=[],result=null;
+let mode='lobby',phase='',pt=0,left=0,used=[],myTxt='',custom='',tix3=3,won=0,npcT=0,zoom=1,snap=null,beat=0,sideWas=0,warned=false,cur=null,ev=null,lines=[],li=0,secs=12,keys={},shake=0,evV=0,busy=false,lastTick=0,signCd=0,queue=[],result=null;
 const show=(id,on)=>$(id).hidden=!on,dlgs=['dWait','dForm','dPre','dHelp','dVer','dLog','dSign','dCard','dInfo','dBoard','dRoom'],closeAll=()=>dlgs.forEach(d=>{if(!(live&&d==='dCard'))show(d,false)}),open_=()=>dlgs.some(d=>!$(d).hidden);
 const wipe=f=>{if(busy)return;busy=true;$('wipe').classList.add('on');setTimeout(()=>{f();fit();setTimeout(()=>{$('wipe').classList.remove('on');busy=false},120)},calm?0:400)};
 const lobbyUI=()=>{const left=3-S.n%3;$('tick').textContent=S.tix>0?`訴狀 ${S.tix} 張可用`:`再審 ${left} 案換一張訴狀`;dayUI();roomUI()};
@@ -440,10 +453,10 @@ function nextCase(){if(queue.length)return queue.shift();let l=CASES.filter(c=>!
 function startCase(c){
   cur=c;mode='court';closeAll();lobby.visible=false;court.visible=true;show('lobby',false);show('court',true);show('bOut',true);show('bLog',false);
   if(ev){ev.removeFromParent();ev.traverse(o=>{o.geometry?.dispose();if(o.material&&o.material!==MAT){o.material.map?.dispose();o.material.dispose()}})}
-  ev=evidence(c);ev.position.set(0,11,-2.3);court.add(ev);evV=0;cage.visible=conf.visible=false;tix3=3;used=[];custom='';won=0;npcT=1.5;snap=null;zoom=1;sideWas=0;boards.forEach(b=>b.t=0);yes.forEach(b=>b.t=0);
-  const k=KIND[c.k];signs.clear();[[-4.3,k.a,'#d93a2b'],[4.3,k.b,'#2456cc']].forEach(([x,t,col])=>{const l=label(t,1.6,.72,'#ffffff',col,220);l.position.set(x,.5,-2.095);signs.add(l)});
+  ev=evidence(c);ev.position.set(0,11,-2.3);court.add(ev);evV=0;cage.visible=conf.visible=false;tix3=3;used=[];custom='';won=0;npcT=1.5;snap=null;zoom=1;sideWas=0;warned=false;boards.forEach(b=>b.t=0);yes.forEach(b=>b.t=0);
+  const k=KIND[c.k];signs.children.slice().forEach(wipeObj);[[-4.3,k.a,'#d93a2b'],[4.3,k.b,'#2456cc']].forEach(([x,t,col])=>{const l=label(t,1.6,.72,'#ffffff',col,220);l.position.set(x,.5,-2.095);signs.add(l)});
   $('cKind').textContent=`${c.daily?'今日一案・':''}${k.n}${c.own?'・你的案件':''}`;$('cT').textContent=c.t;$('cW').textContent=(c.price?`標價 ${c.price.toLocaleString('en-US')} 元。`:'')+c.w;
-  $('lA').textContent=k.a;$('lB').textContent=k.b;$('goA').textContent=k.a;$('goB').textContent=k.b;$('me').textContent='你・'+NAME;
+  $('lA').textContent=k.a;$('lB').textContent=k.b;$('goA').textContent=k.a;$('goB').textContent=k.b;$('me').textContent='你・'+(live?myName():S.nick||NAME);
   court.add(me.g);me.g.scale.setScalar(1.12);me.g.position.set(0,0,4.6);me.tx=0;me.tz=3.4;me.et=0;me.sign.visible=false;
   npcs.forEach((p,i)=>{p.side=0;p.et=0;p.lock=R(.2,1);p.go=0;p.wv=i%4===3;p.g.position.set(R(-1,1),0,7+R(0,3));p.tx=(i%6-2.5)*1.25+R(-.2,.2);p.tz=1+(i/6|0)*1.15+R(-.2,.2);p.sp=R(2.4,3.6)});
   lines=[['p',c.p[0]],['d',c.d[0]],['p',c.p[1]],['d',c.d[1]]];li=-1;show('cap',true);$('cap').className='';show('tally',false);show('say',false);show('skip',!live);show('ctl',true);show('act',true);show('emo',false);show('me',true);show('sides',true);pickTxt();
@@ -453,6 +466,7 @@ function startCase(c){
 const dur=l=>Math.max(2.5,l[1].length*.115+.55),LEAN=()=>.5+(cur.lean-.5)*.6,FINAL=5.5;
 const wrong=()=>{const[a,b]=count();return a===b?(Math.random()<.5?-1:1):a<b?-1:1};
 function sayNext(){li++;if(li>=lines.length)return startVote();const [w,t]=lines[li],s=w==='p'?-1:1;
+  if(S.n<2&&!live){if(li===0)note('跑到紅色或藍色那邊，就是投票');if(li===2)note('按「舉牌」可以拉票')}
   if(!li){left=lines.reduce((n,l)=>n+dur(l),0)+FINAL;const talk=left-FINAL;npcs.forEach(p=>{if(!p.wv)p.go=R(.1,talk*.75)});show('tally',true)}
   phase='talk';pt=0;$('cap').className='slim';$('who').textContent=w==='p'?'計較檢察官':'算了律師';$('line').textContent=t;$('say').className=w==='p'?'red2':'blue2';show('say',true);sfx.pop();
   if(boss())npcs.forEach(p=>{if(p.side===-s&&Math.random()<.14)sway(p,s,1);else if(!p.wv&&p.side&&Math.random()<.16)emote(p,p.side===s?'clap':'no',1.1)})}
@@ -467,7 +481,7 @@ const mk=c=>{const el=document.createElement('span');el.className=c;el.hidden=tr
 const boards=[mk('sgn mine'),mk('sgn'),mk('sgn')],yes=[mk('yes'),mk('yes'),mk('yes')];
 const board=(b,p,txt,s,d)=>{b.p=p;b.t=d;b.el.textContent=txt;b.el.classList.toggle('b',s>0);emote(p,'sign',d)};
 const sway=(p,s,quiet)=>{choose(p,s);p.go=0;p.wv=false;const y=yes.find(y=>y.t<=0);if(y&&!quiet){y.p=p;y.t=1.1;y.el.textContent=pick(['有道理','好像對','被說服了'])}};
-function pickTxt(){const s=mode==='court'?(sideOf(me)||-1):-1,l=signsOf(cur.k,s);myTxt=custom||l.find(x=>!used.includes(x))||l[0];$('sTxt').textContent=`舉牌「${myTxt}」`;[...$('dots').children].forEach((d,i)=>d.className=i<tix3?'':'off');$('bSign').disabled=tix3<=0;$('bSign').setAttribute('aria-label',`舉牌「${myTxt}」，還有 ${tix3} 次`)}
+function pickTxt(){const s=mode==='court'?(sideOf(me)||-1):-1,l=signsOf(cur.k,s);myTxt=custom||l.find(x=>!used.includes(x))||l[0];$('sTxt').textContent=(W&&(W<375||H<480)?'':'舉牌')+`「${myTxt}」`;[...$('dots').children].forEach((d,i)=>d.className=i<tix3?'':'off');$('bSign').disabled=tix3<=0;$('bSign').setAttribute('aria-label',`舉牌「${myTxt}」，還有 ${tix3} 次`)}
 function raise(){if(mode!=='court'||!/talk|vote/.test(phase)||tix3<=0||signCd>0)return;const s=sideOf(me);if(!s){$('sTxt').textContent='先選一邊再舉牌';setTimeout(pickTxt,1200);return}
   const myTxt0=myTxt;signCd=1.7;tix3--;const old=used.includes(myTxt);board(boards[0],me,myTxt,s,1.9);sfx.pop();
   const n=boss()?persuade(me,s,old?.16:.34):0;won+=n;used.push(myTxt);custom='';S.sg++;pickTxt();if(live){live.sg=[myTxt0,(live.sg?.[1]|0)+1]}}
@@ -484,7 +498,7 @@ function endVote(){
   result.t0=myLast();phase='slam';pt=0;result.h=0;show('sides',false);show('act',false);show('say',false);[...npcs,me].forEach(p=>{p.tx=p.g.position.x;p.tz=p.g.position.z});
 }
 function reveal(){
-  phase='end';pt=0;if(live&&!live.host){const h=live.hostP?.res;if(Array.isArray(h)&&h[0]===live.r&&h.every(Number.isFinite)&&h[1]+h[2]>0)Object.assign(result,{a:h[1]|0,b:h[2]|0,win:h[3]<0?-1:1,tie:h[1]===h[2]})}
+  phase='end';pt=0;show('nt',false);if(live&&!live.host){const h=live.hostP?.res;if(Array.isArray(h)&&h[0]===live.r&&h.every(Number.isFinite)&&h[1]+h[2]>0)Object.assign(result,{a:h[1]|0,b:h[2]|0,win:h[3]<0?-1:1,tie:h[1]===h[2]})}
   const {a,b,mine,win,tie}=result,late=live?.late,k=KIND[cur.k],tot=a+b;
   if(win<0){cage.visible=true;cage.position.set(0,9,-2.3);sfx.jail()}else{boom();sfx.win()}
   npcs.forEach(p=>emote(p,p.side===win?'jump':pick(['no','flop','no']),p.side===win?3:1.8));if(mine)emote(me,mine===win?'jump':'no',2.4);
@@ -538,14 +552,16 @@ $('emo').onclick=e=>{const b=e.target.closest('[data-e]');if(b)doEmote(b.dataset
 const CY=38,NET=window.COURT_NET||null;let room=null,peers=[],off=0,rname='';const tnow=()=>Date.now()+off;
 const NA=['理性的','月底的','猶豫的','剛下班的','沒睡飽的','誠實的','路過的','講義氣的'],NB=['吐司','錢包','拖鞋','珍珠','水餃','雨傘','仙人掌','便當'];
 const inCourt=()=>peers.filter(p=>p.kind==='viewer'&&Number.isInteger(p.presence.lv)&&Math.abs(p.presence.lv-Math.floor(tnow()/1000/CY))<2);
+const myName=()=>S.nick&&rname!=='public'?S.nick:NAME;
 const okTxt=x=>typeof x==='string'&&x.length>0&&x.length<=8&&!BIG.test(x)&&!PRIV.test(x)&&!BAD.test(x);
 const roomUI=()=>{const n=inCourt().filter(p=>!p.sameTab).length;$('bLive').textContent=room?`真人法庭${n?`（${n} 人在場）`:''}`:'真人法庭';if(live)$('ppl').textContent=`真人 ${live.rem.size+1} 位，電腦 ${npcs.length} 位${NET?'・邀請朋友':''}`};
 function syncPeers(){
   roomUI();if(!live)return;const on=inCourt(),ids=new Set(on.map(p=>p.peer)),mine=on.find(p=>p.sameTab);
   const h=[...on].map(p=>p.peer).sort()[0];live.host=!h||!mine||h===mine.peer;live.hostP=live.host?null:on.find(p=>p.peer===h).presence;
-  for(const [id,o] of live.rem)if(!ids.has(id)){o.p.g.removeFromParent();live.rem.delete(id)}
+  for(const [id,o] of live.rem)if(!ids.has(id)){wipeObj(o.p.g);o.tag.remove();live.rem.delete(id)}
   for(const p of on){if(p.sameTab)continue;const q=p.presence;let o=live.rem.get(p.peer);
-    if(!o){if(live.rem.size>=23)continue;o={p:person(),sg:q.sg?.[1]|0,em:q.em?.[1]|0};o.p.sp=5.5;o.p.g.position.set(+q.x||0,0,+q.z||3);court.add(o.p.g);const c=M(P(new T.ConeGeometry(.12,.2,4),'#fffaf0',0,1.75,0,Math.PI));c.castShadow=false;o.p.g.add(c);live.rem.set(p.peer,o)}
+    if(!o){if(live.rem.size>=23)continue;o={p:person(),sg:q.sg?.[1]|0,em:q.em?.[1]|0};o.p.sp=5.5;o.p.g.position.set(+q.x||0,0,+q.z||3);court.add(o.p.g);const c=M(P(new T.ConeGeometry(.12,.2,4),'#fffaf0',0,1.75,0,Math.PI));c.castShadow=false;o.p.g.add(c);o.tag=document.createElement('span');o.tag.className='tag pal';$('signs').append(o.tag);live.rem.set(p.peer,o)}
+    {const n=typeof q.nm==='string'?q.nm:'',gen=NA.some(a=>n.startsWith(a)&&NB.includes(n.slice(a.length))),t=gen||(rname!=='public'&&okTxt(n))?n:'真人';if(o.tag.textContent!==t)o.tag.textContent=t}
     o.p.tx=clamp(+q.x||0,-5,5);o.p.tz=clamp(+q.z||0,-.4,5.3);
     if(Array.isArray(q.em)&&q.em[1]!==o.em){o.em=q.em[1];if(/^(clap|no|flop)$/.test(q.em[0]))emote(o.p,q.em[0])}
     if(Array.isArray(q.sg)&&q.sg[1]!==o.sg){o.sg=q.sg[1];const free=!NET||rname!=='public',known=cur&&(signsOf(cur.k,-1).includes(q.sg[0])||signsOf(cur.k,1).includes(q.sg[0]));if(okTxt(q.sg[0])&&(free||known)&&/talk|vote/.test(phase)){const s=Math.sign(o.p.tx)||1;board(boards.slice(1).find(b=>b.t<=0)||boards[1],o.p,q.sg[0],s,1.9);if(live.host&&(o.cnt=(o.r===live.r?o.cnt:0)+1)<=3){o.r=live.r;persuade(o.p,s,.34)}}}}
@@ -556,11 +572,12 @@ function liveTick(){
   quiet=w-live.e>1;let g=0;while(live.e<w-.001&&g++<1300){const d=Math.min(1/30,w-live.e);live.e+=d;step(d,clock+=d)}quiet=false;
   if(!live.host&&typeof live.hostP?.np==='string'&&live.hostP.lv===r&&/talk|vote/.test(phase))npcs.forEach((p,i)=>{const s={a:-1,b:1}[live.hostP.np[i]]||0;if(s&&s!==p.side)choose(p,s)});
   if(!$('dVer').hidden)$('vNext').textContent=`${Math.ceil(CY-w)} 秒後下一案`;
-  if(room&&Math.abs(now-live.sent)>(NET?.2:.1)){const beat=Math.abs(now-(live.hb||0))>2;live.sent=now;const o={lv:r,x:+me.tx.toFixed(1),z:+me.tz.toFixed(1),np:live.host?npcs.map(p=>p.side<0?'a':p.side>0?'b':'.').join(''):null,res:live.host?live.res:null,sg:live.sg,em:live.em},j=JSON.stringify(o);if(j!==live.j||beat){live.j=j;live.hb=now;room.presence(o).catch(()=>{})}}}
-function leaveLive(){if(!live)return;live.rem.forEach(o=>o.p.g.removeFromParent());live=null;npcs=ALL;ALL.forEach(p=>p.g.visible=true);show('ppl',false);room?.presence({lv:null,np:null,res:null,sg:null,em:null}).catch(()=>{});if(NET){room?.leave();room=null;peers=[];rname=''}}
+  if(room&&Math.abs(now-live.sent)>(NET?.2:.1)){const beat=Math.abs(now-(live.hb||0))>2;live.sent=now;const o={lv:r,x:+me.tx.toFixed(1),z:+me.tz.toFixed(1),np:live.host?npcs.map(p=>p.side<0?'a':p.side>0?'b':'.').join(''):null,res:live.host?live.res:null,sg:live.sg,em:live.em,nm:myName()},j=JSON.stringify(o);if(j!==live.j||beat){live.j=j;live.hb=now;room.presence(o).catch(()=>{})}}}
+function leaveLive(){if(!live)return;live.rem.forEach(o=>{wipeObj(o.p.g);o.tag.remove()});live=null;npcs=ALL;ALL.forEach(p=>p.g.visible=true);show('ppl',false);room?.presence({lv:null,np:null,res:null,sg:null,em:null}).catch(()=>{});if(NET){room?.leave();room=null;peers=[];rname=''}}
 const startLive=()=>wipe(()=>{live={r:-1,e:0,host:true,hostP:null,rem:new Map(),sent:0,sg:null,em:null,res:null,late:false};show('ppl',true);try{if(NET)history.replaceState(null,'','#'+(rname==='public'?'live':'room-'+rname))}catch{}liveTick()});
 let joining=false;async function joinNet(n){if(joining||live)return;joining=true;closeAll();note('正在連到真人法庭…');try{off=await NET.offset();room=await NET.join(n);rname=n;room.onPeers(c=>{peers=c.peers;syncPeers()});startLive()}catch{note('連線伺服器暫時沒有回應，請稍後再試。')}joining=false}
 const link=n=>location.origin+location.pathname+'#'+(n==='public'?'live':'room-'+n),invite=async()=>{try{await navigator.clipboard.writeText(link(rname));note('已複製邀請連結，貼給朋友就能同場。')}catch{note('邀請連結：'+link(rname))}};
+$('rNick').value=S.nick;$('rNick').oninput=()=>{const v=$('rNick').value.trim().slice(0,6),bad=v&&!okTxt(v);$('rErr').textContent=bad?'換一個暱稱，不要用電話、帳號或不雅字眼。':'';S.nick=bad?'':v;save()};
 $('rPub').onclick=()=>joinNet('public');$('rNew').onclick=()=>{const a=crypto.getRandomValues(new Uint8Array(8));joinNet([...a].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join(''))};
 $('ppl').onclick=()=>{if(NET&&live)invite()};
 const hashRoom=()=>{const m=location.hash.match(/^#(live|room-([a-z0-9]{4,16}))$/);return NET&&m?(m[2]||'public'):null};
@@ -606,8 +623,8 @@ const kind=()=>document.querySelector('[name=kind]:checked').value,plea=()=>docu
 const HINT={item:['被告物品','例如：第三個保溫瓶','為什麼想買？','例如：這個有吸管，而且在特價','替自己辯護','承認衝動，請求輕判'],love:['被告行為（不是人）','例如：看電影一直滑手機','發生什麼事？','例如：看到一半，他還笑出聲','我覺得該在意','可能是我想太多'],pal:['被告行為（不是人）','例如：借錢都不提','發生什麼事？','例如：上個月借 500，見面都沒說','我覺得該說出口','也許算了比較好']};
 const formUI=()=>{const h=HINT[kind()];$('fDl').textContent=h[0];$('fD').placeholder=h[1];$('fWl').textContent=h[2];$('fW').placeholder=h[3];$('plA').textContent=h[4];$('plB').textContent=h[5];show('priceBox',kind()==='item');$('err').textContent=''};
 $('kinds').onchange=formUI;$('fm').oninput=()=>$('err').textContent='';formUI();
-const PRIV=/09\d{2}[-\s]?\d{3}[-\s]?\d{3}|[\w.]+@\w+|@[\w.]{3,}|https?:|www\.|[A-Z][12]\d{8}|\d{8,}|[陳林黃張李王吳劉蔡楊許鄭謝洪郭邱曾廖賴徐周葉蘇莊呂江何蕭羅高潘簡朱鍾彭游詹胡施沈余趙盧梁顏柯翁魏孫戴][一-龥]{0,2}(先生|小姐|老師|經理|主任)|股份有限公司|有限公司/i;
-const BIG=/自殺|自殘|想死|去死|尋死|不想活|活不下去|輕生|傷害自己|家暴|打我|打他|打她|打人|毆|施暴|暴力|跟蹤|威脅|恐嚇|勒索|性侵|性騷|強暴|猥褻|偷拍|私密照|下藥|未成年|國中生|國小生|小學生|虐待/;
+const FAM='[陳林黃張李王吳劉蔡楊許鄭謝洪郭邱曾廖賴徐周葉蘇莊呂江何蕭羅高潘簡朱鍾彭游詹胡施沈余趙盧梁顏柯翁魏孫戴]',PRIV=new RegExp('09\\d{2}[-\\s]?\\d{3}[-\\s]?\\d{3}|[\\w.]+@\\w+|@[\\w.]{3,}|https?:|www\\.|[A-Z][12]\\d{8}|\\d{8,}(?!\\d*\\s*[元塊])|'+FAM+'(先生(?!氣)|小姐(?!姐)|老師|經理|主任)|(^|[^一-龥]|[跟和找叫被是])'+FAM+'[一-龥]{1,2}(先生(?!氣)|小姐(?!姐))|股份有限公司|有限公司','i');
+const BIG=/自殺|自殘|想死|去死|尋死|不想活(?!動|潑|魚|躍)|活不下去|輕生|傷害自己|結束(這一切|生命)|家暴|[打揍](了|過|傷|斷)?(我|他|她|你|人|小孩)(?!的?(電話|手機|機|卡|招呼|折|氣|鼓|賞|擾|LINE|字|分))|毆|施暴|暴力(?!熊|美學)|跟蹤|威脅|恐嚇|勒索|性侵|性騷|強暴|猥褻|偷拍|私密照|下藥|未成年|國中生|國小生|小學生|虐待/;
 const BAD=/幹你|他媽|去死|白痴|智障|賤|婊/;let draft=null;
 $('fm').onsubmit=e=>{e.preventDefault();const k=kind(),clean=s=>s.trim().replace(/\s+/g,' ').replace(/([！!？?。，~～])\1+/g,'$1'),t=clean($('fD').value),w=clean($('fW').value).replace(/[。.]$/,''),pr=k==='item'?clamp(Math.round(+$('fP').value||0),0,9999999):0;
   if(BIG.test(t+w)){show('dForm',false);show('dHelp',true);return}
@@ -647,8 +664,8 @@ addEventListener('keyup',e=>{const k=KM[e.key]||KM[e.key.toLowerCase()];if(k)key
 
 const look=new T.Vector3(),dir=new T.Vector3();let W=0,H=0,base=new T.Vector3();
 function fit(){W=innerWidth;H=innerHeight;if(!W||!H)return;ren.setSize(W,H,false);const a=W/H,tall=a<.8;cam.aspect=a;
-  let w,h;if(mode==='lobby'){look.set(0,tall?2.6:3,-1.6);dir.set(0,.36,1);w=tall?9.6:12.5;h=tall?12:14.6}else{look.set(0,tall?.9:1,tall?-.6:-.3);dir.set(0,tall?1.15:.82,1);w=tall?11.2:13;h=tall?13:13.6}
-  const k=Math.tan(cam.fov*Math.PI/360),d=Math.max(w/2/(k*a),h/2/k);base.copy(look).addScaledVector(dir.normalize(),d);cam.position.copy(base);cam.lookAt(look);const sh=mode==='court'?(W<900?clamp((H-620)*.4,0,58):0):tall?-clamp((760-H)*.75,0,90):0;if(sh)cam.setViewOffset(W,H,0,-sh,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+  let w,h;if(mode==='lobby'&&H<480&&!tall){look.set(0,2.6,-1.4);dir.set(0,.36,1);w=12;h=11.4}else if(mode==='lobby'){look.set(0,tall?2.6:3,-1.6);dir.set(0,.36,1);w=tall?9.6:12.5;h=tall?12:14.6}else if(H<480){look.set(0,.75,-.3);dir.set(0,.8,1);w=11;h=11}else{look.set(0,tall?.9:1,tall?-.6:-.3);dir.set(0,tall?1.15:.82,1);w=tall?11.2:13;h=tall?13:13.6}
+  const k=Math.tan(cam.fov*Math.PI/360),d=Math.max(w/2/(k*a),h/2/k);base.copy(look).addScaledVector(dir.normalize(),d);cam.position.copy(base);cam.lookAt(look);const sh=mode==='court'&&H<480?0:mode==='court'?(W<900?clamp((H-620)*.4,0,58):0):tall?-clamp((760-H)*.75,0,90):0;if(sh)cam.setViewOffset(W,H,0,-sh,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 addEventListener('resize',fit);
 const place=(el,x,y,z,ax,ay,top=8)=>{V.set(x,y,z).project(cam);const w=el.offsetWidth,h=el.offsetHeight;el.style.transform=`translate(${clamp((V.x+1)/2*W-w*ax,12,W-w-12)|0}px,${clamp((1-V.y)/2*H-h*ay,top,H-h-8)|0}px)`};
 
@@ -673,7 +690,7 @@ function step(dt,t){
   if(phase==='drop'&&pt>Math.max(3.2,(cur.w.length+cur.t.length)*.11+1.1))sayNext();
   else if(phase==='talk'){const b=lines[li][0]==='p'?calc:bag;b.position.y=.65+Math.abs(Math.sin(t*9))*.14;(b===calc?bag:calc).position.y=.65;if(pt>dur(lines[li]))sayNext()}
   else if(phase==='vote'){calc.position.y=bag.position.y=.65;if(pt>secs-3){beat-=dt;if(beat<0){beat=.5;tone(62,.16,'sine',.3,45);setTimeout(()=>tone(56,.14,'sine',.22,42),150)}}if(pt>=secs)endVote()}
-  if(phase==='talk'||phase==='vote'){left-=dt;npcT-=dt;
+  if(phase==='talk'||phase==='vote'){left-=dt;npcT-=dt;if(left<4.2&&!warned&&!sideOf(me)){warned=true;if(!live?.late)note('快選一邊，不然算棄權')}
     if(boss())for(const p of npcs)if(p.go>0){p.go-=dt;if(p.go<=0)choose(p,p.wv?(Math.random()<.6?wrong():-wrong()):Math.random()<LEAN()?-1:1),p.sp=p.wv?5:p.sp}
     if(npcT<0&&left>1.6&&boss()){npcT=R(2,3.2);const s=wrong(),b=boards.slice(1).find(b=>b.t<=0),c=npcs.filter(p=>p.side===s&&p.mv<.2&&p.et<=0);if(b&&c.length){board(b,pick(c),pick(signsOf(cur.k,s)),s,1.8);const v=npcs.filter(p=>p.side===-s);if(v.length&&Math.random()<.55)sway(pick(v),s)}}
     const l=Math.max(0,Math.ceil(left));if(l!==lastTick){lastTick=l;$('sec').textContent=l;if(l<=5&&l)sfx.step()}
@@ -684,12 +701,14 @@ function step(dt,t){
   if(phase==='end'&&result.win>0)ev.position.y=.62+Math.abs(Math.sin(t*5))*.35;
   judge.hit=Math.max(0,judge.hit-dt);judge.arm.rotation.x=judge.hit>0?-1.2+Math.sin((1-judge.hit/.35)*Math.PI)*-.9+.35:-1.2;judge.g.position.y=1.35+Math.sin(t*2)*.03;
   if(conf.visible){let on=0;cd.forEach((c,i)=>{c.y-=c.v*dt;c.a+=c.w*dt;if(c.y>0)on++;O.position.set(c.x+Math.sin(c.a)*.3,Math.max(.05,c.y),c.z);O.rotation.set(c.a,c.a*.7,0);O.updateMatrix();conf.setMatrixAt(i,O.matrix)});conf.instanceMatrix.needsUpdate=true;if(!on&&pt>12)conf.visible=false}
+  if(live){const few=live.rem.size<=8;for(const o of live.rem.values()){if(o.tag.hidden===few)o.tag.hidden=!few;if(few)place(o.tag,o.p.g.position.x,-.12,o.p.g.position.z,.5,-.25)}}
   const tb=$('tally').hidden?8:$('tally').offsetTop+74;
-  if(!$('say').hidden){const p=lines[li][0]==='p';place($('say'),p?-4.3:4.3,3.1,-3.3,p?.3:.7,1,tb)}
+  if(!$('say').hidden){const p=lines[li][0]==='p';if(H<480&&W>H)$('say').style.transform=`translate(${p?12:W-$('say').offsetWidth-12}px,${p?74:98}px)`;else place($('say'),p?-4.3:4.3,3.1,-3.3,p?.3:.7,1,tb)}
   for(const [l,y] of[[boards,1.95],[yes,1.75]])for(const b of l){b.t-=dt;const on=b.t>0&&mode==='court';if(b.el.hidden===on)b.el.hidden=!on;if(on)place(b.el,b.p.g.position.x,y,b.p.g.position.z,.5,1,tb)}
   if(!$('me').hidden)place($('me'),me.g.position.x,-.12,me.g.position.z,.5,-.25);
 }
-function frame(n){const dt=clamp((n-last)/1000,0,.05);last=n;if(innerWidth!==W||innerHeight!==H)fit();if(live)liveTick();else if($('dSign').hidden)step(dt,clock+=dt);
+let slow=0,cnt=0,lvl=0;const tune=ms=>{if(ms>400||document.hidden)return;cnt++;if(ms>30)slow++;if(cnt<90)return;if(slow>55&&lvl<3){lvl++;if(lvl===1)ren.setPixelRatio(Math.min(devicePixelRatio||1,1.15));else if(lvl===2){sun.shadow.mapSize.set(768,768);sun.shadow.map?.dispose();sun.shadow.map=null;ren.setPixelRatio(.9)}else{ren.shadowMap.autoUpdate=false;sun.castShadow=false}W=0}cnt=slow=0};
+function frame(n){tune(n-last);const dt=clamp((n-last)/1000,0,.05);last=n;if(innerWidth!==W||innerHeight!==H)fit();if(live)liveTick();else if($('dSign').hidden)step(dt,clock+=dt);
   shake=Math.max(0,shake-dt);if(!calm){cam.position.copy(base);if(zoom<1)cam.position.lerp(look,1-zoom);if(shake>0)cam.position.add(V.set(R(-1,1),R(-1,1),0).multiplyScalar(shake*.28))}
   if(mode==='lobby'&&W){place($('dSue'),-2.72,.62,-2.6,.5,0);place($('dJury'),2.72,.62,-2.6,.5,0);place($('bBoard'),0,1.45,-3,.5,0)}
   ren.render(scene,cam);requestAnimationFrame(frame)}
@@ -697,7 +716,7 @@ function frame(n){const dt=clamp((n-last)/1000,0,.05);last=n;if(innerWidth!==W||
 if(NET){$('iDay').textContent='這個網站版不統計今日一案，也沒有 AI 書記官；';}
 function boot(d){show('bBoard',true);const rm=hashRoom(),id=(location.hash.match(/^#case-(\w+)$/)||[])[1];toLobby();show('dSue',true);show('dJury',true);const c=CASES.find(x=>x.id===(d?.c||id));if(c)startCase(c);
   if(d?.f){$(d.f.k==='item'?'k0':d.f.k==='love'?'k1':'k2').checked=true;formUI();$('fD').value=d.f.d;$('fW').value=d.f.w;$('fP').value=d.f.p}
-  fit();requestAnimationFrame(frame);if(rm)joinNet(rm)}
+  fit();$('load').hidden=true;requestAnimationFrame(frame);if(rm)joinNet(rm)}
 addEventListener('hashchange',()=>{const rm=hashRoom();if(rm&&rm!==rname){if(live)return location.reload();return joinNet(rm)}const c=CASES.find(x=>'#case-'+x.id===location.hash);if(c&&c!==cur)wipe(()=>startCase(c))});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({c:mode==='court'&&!cur.own?cur.id:null,f:{k:kind(),d:$('fD').value,w:$('fW').value,p:$('fP').value}}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
