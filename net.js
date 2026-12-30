@@ -71,18 +71,17 @@
       leave: stop
     };
   }
-  // 票箱：每人每案一則保留訊息，代號隨機，幾天後過期
+  // 票箱：每人每案一則保留訊息，代號隨機，幾天後過期。只用清單最後一站，因為 EMQX 公共站不保存保留訊息
   const BOX = ROOT + 'poll-1/', okKey = k => /^[a-z0-9-]{3,24}$/.test(k), V5 = !window.COURT_BROKERS;
   let box, idle;
   async function open() {
     await load(); clearTimeout(idle);
     if (!box) {
       const id = 'pv_' + Math.random().toString(16).slice(2, 14);
-      box = BROKERS.map(url => { const c = window.mqtt.connect(url, { clientId: id, clean: true, keepalive: 30, reconnectPeriod: 4000, connectTimeout: 8000, protocolVersion: V5 ? 5 : 4 }); c.on('error', () => {}); c.setMaxListeners?.(50); return c; });
+      box = BROKERS.slice(-1).map(url => { const c = window.mqtt.connect(url, { clientId: id, clean: true, keepalive: 30, reconnectPeriod: 4000, connectTimeout: 8000, protocolVersion: V5 ? 5 : 4 }); c.on('error', () => {}); c.setMaxListeners?.(50); return c; });
     }
     const cs = box; idle = setTimeout(() => { cs.forEach(c => c.end(false)); if (box === cs) box = null; }, 40000);
-    // 等兩站都連上；只有一站時最多多等 2.5 秒
-    const up = c => c.connected ? Promise.resolve(c) : new Promise(ok => c.once('connect', () => ok(c)));
+        const up = c => c.connected ? Promise.resolve(c) : new Promise(ok => c.once('connect', () => ok(c)));
     const wait = ms => new Promise(ok => setTimeout(ok, ms));
     await Promise.race([Promise.any(cs.map(up)), wait(9000).then(() => { throw new Error('timeout'); })]);
     await Promise.race([Promise.all(cs.map(up)), wait(2500)]);
