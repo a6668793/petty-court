@@ -57,8 +57,8 @@ h1{margin:0;font-size:clamp(44px,9vmin,72px);line-height:1.05;font-weight:400;le
   <button class="door red" id="dSue" hidden><b>我要提告</b><small id="tick">寫一張訴狀</small></button>
   <button class="door blue" id="dJury" hidden><b>當陪審團</b><small>馬上開庭</small></button>
   <button id="bBoard" hidden>布告欄</button>
-  <div id="more"><button class="plain" id="bDay">今日一案</button><button class="plain" id="bLive">真人法庭</button></div>
-  <footer>點一扇門，或用方向鍵走進去。案件為編寫的示範，單人模式的陪審員都是電腦。<button id="bVer">v1.7.0</button></footer>
+  <div id="more"><button class="plain" id="bDay">今天的庭期</button><button class="plain" id="bDex">圖鑑</button><button class="plain" id="bLive">真人法庭</button></div>
+  <footer>點一扇門，或用方向鍵走進去。案件為編寫的示範，單人模式的陪審員都是電腦。<button id="bVer">v1.8.0</button></footer>
 </div>
 <div id="tools"><button class="plain" id="bLog">我的紀錄</button><button class="plain" id="bSnd" aria-pressed="true">聲音開</button><button class="plain" id="bOut" hidden>離開</button></div>
 
@@ -146,6 +146,13 @@ fieldset{border:0;padding:0;margin:0}
 #dVer{place-items:end center;background:none;pointer-events:none}#dVer .sheet{pointer-events:auto;box-shadow:0 8px 0 rgba(58,29,18,.3)}
 .post{display:flex;align-items:center;gap:12px;border-top:2px solid var(--ink);padding:10px 0}.post div{flex:1}.post span,.post small{display:block;line-height:1.4}.post small{font-size:14px}.post b{flex:none;width:76px;text-align:center;border:3px solid;border-radius:10px;padding:4px 2px;font-weight:400;transform:rotate(-4deg)}.post button{flex:none;border:2px solid var(--ink);padding:6px 12px}
 .mine{border-top:2px solid var(--ink);padding:10px 0}.mine .row{margin-top:6px}
+#me{z-index:2}
+.post time{flex:none;width:54px;font-size:18px;font-variant-numeric:tabular-nums}.post a{flex:none;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;min-height:44px;text-decoration:none;font-size:15px;display:grid;place-items:center}
+.vote{display:flex;height:30px;border-radius:9px;overflow:hidden;color:#fff;margin:6px 0;font-size:14px}.vote i{font-style:normal;display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.dex button,.dex div{border-radius:14px;padding:6px 6px 8px;background:var(--sun);font-size:14px;line-height:1.3;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;border-bottom:6px solid var(--red)}.dex .b{border-color:var(--blue)}.dex img{width:84px;height:84px;display:block}.dex div{background:#eadfca;border-color:#cdbd9f;justify-content:center;min-height:84px}.dex div b{font-size:34px;font-weight:400}
+#shot{max-height:58vh;object-fit:contain}
+@media(max-width:640px){#more{gap:6px;padding:0 8px}#more button{padding:6px 11px;font-size:15px;white-space:nowrap}}
+@media(max-width:350px){html #lobby header h1{font-size:27px}#lobby header p{display:none}html #more{bottom:100px}#more button{padding:6px 8px;font-size:14px}}
 .num{font-size:30px;line-height:1.2}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stats span{display:block;font-size:14px}
 </style>
 <div class="dlg" id="dForm" hidden><form class="sheet" id="fm" autocomplete="off">
@@ -171,30 +178,35 @@ fieldset{border:0;padding:0;margin:0}
   <h3>有立即危險</h3><p>撥打 110 或 119</p><h3>心情很難受，想找人說話</h3><p>1925 安心專線，24 小時</p><h3>遇到暴力、性侵害或孩子受傷害</h3><p>113 保護專線，24 小時</p>
   <p>以上是台灣的電話。如果只是用詞誤會，可以回去改寫。</p><div class="row"><button class="plain" id="hBack">回去改寫</button><button class="blue" data-close>回到大廳</button></div></div></div>
 <div class="dlg" id="dVer" hidden><div class="sheet" id="ver"><small id="vK"></small><h2 id="vT"></h2><b id="stamp"></b><div id="bar"><i class="red" id="bA"></i><i class="blue" id="bB"></i></div><p id="vS"></p><p id="vNote"></p><p id="vDay" hidden></p>
-  <div class="row"><button class="plain" id="vImg">判決書圖片</button><button class="blue" id="vNext">下一案</button></div></div></div>
+  <div class="row"><button class="red" id="vAsk" hidden>傳給朋友投票</button><button class="plain" id="vImg">判決書圖片</button><button class="blue" id="vNext">下一案</button></div></div></div>
 <div class="dlg" id="dSign" hidden><form class="sheet" id="sf" autocomplete="off"><h2>牌子上寫什麼？</h2><p id="sH"></p>
   <div class="swatch" id="sP"></div><label for="sI" id="sL">自己寫</label><input type="text" id="sI" maxlength="8"><p id="sE" role="alert" style="color:#b3261a"></p>
   <div class="row"><button type="button" class="plain" id="sX">取消</button><button class="blue" id="sGo">舉起來</button></div></form></div>
 <div class="dlg" id="dCard" hidden><div class="sheet"><img id="shot" alt="判決書圖卡"><p id="cHint">手機長按圖片，或在電腦上按右鍵，就能存下來。</p>
-  <div class="row"><button class="plain" id="cBack">返回</button><button class="plain" id="vCopy">複製文字</button><button class="blue" id="cSave" hidden>存圖片</button></div></div></div>
+  <div class="row"><button class="plain" id="cBack">返回</button><button class="plain" id="vCopy">複製文字</button><button class="plain" id="cSave" hidden>存圖片</button><button class="blue" id="cSend" hidden>傳給朋友</button></div></div></div>
 <div class="dlg" id="dBoard" hidden><div class="sheet"><h2>布告欄</h2><h3>等待開庭</h3><div id="pWait"></div><h3>最近的判決</h3><p id="pSum"></p><div id="pDone"></div><div class="row"><button class="blue" data-close>關閉</button></div></div></div>
+<div class="dlg" id="dDay" hidden><div class="sheet"><h2>今天的庭期</h2><p id="yS"></p><div id="yT"></div><p>開庭後到半夜 12 點都能投，每案一票。準點 5 分鐘內，公開的真人法庭也會審同一案。</p>
+  <h3>昨天的判決</h3><div id="yR"></div><div class="row"><button class="plain" id="yB">設定提醒</button><button class="blue" data-close>關閉</button></div></div></div>
+<div class="dlg" id="dBell" hidden><div class="sheet"><h2>開庭提醒</h2><p>選你有空的時段，加進手機行事曆，每天到點就會跳通知。不用登入這個網站。</p><div id="bT"></div><p>想取消時，到行事曆刪掉那個活動就好。Google 日曆的通知時間以你自己的設定為準。</p><div class="row"><button class="plain" id="bBk">返回</button></div></div></div>
+<div class="dlg" id="dDex" hidden><div class="sheet"><h2>證物拘留所</h2><p id="xN"></p><div id="xL"></div><div class="row"><button class="blue" data-close>關閉</button></div></div></div>
 <div class="dlg" id="dRoom" hidden><div class="sheet"><h2>真人法庭</h2><p>免登入，每 38 秒開一案，真人和電腦陪審員同場表決。</p>
   <h3>公開法庭</h3><p>和正在線上的人一起審，舉牌只能選現成的句子。</p><div class="row"><button class="blue" id="rPub">進入公開法庭</button></div>
   <h3>朋友法庭</h3><p>開一間新的，把連結傳給朋友，舉牌可以自己寫。</p><label for="rNick">你的暱稱（可不填，最多 6 字，只在朋友法庭顯示）</label><input type="text" id="rNick" maxlength="6"><p id="rErr" role="alert" style="color:#b3261a"></p><div class="row"><button class="red" id="rNew">開一間朋友法庭</button></div>
   <p>測試版透過公共轉接站連線，位置、動作和牌子上的字並未加密，請不要寫個人資料。</p><div class="row"><button class="plain" data-close>返回</button></div></div></div>
-<div class="dlg" id="dInfo" hidden><div class="sheet"><h2>小事法庭 v1.7.0</h2><p>2026 年 12 月 30 日更新</p>
+<div class="dlg" id="dInfo" hidden><div class="sheet"><h2>小事法庭 v1.8.0</h2><p>2026 年 12 月 30 日更新</p>
+  <h3>v1.8.0 每天四庭</h3><p>09:00、12:30、18:30、21:30 各開一案，隔天公布真人票數，可以加行事曆提醒。新增證物圖鑑、連續出庭天數，自己的案件可以用連結傳給朋友投票。升等改看案數和出庭天數。</p>
   <h3>v1.7.0 更順、更好懂</h3><p>手機橫拿也能玩，太慢時自動降低畫質。新增新手提示、棄權提醒，朋友法庭可以取暱稱。</p>
   <h3>v1.6.0 免登入同場</h3><p>獨立網站版任何人都能進真人法庭，也能開朋友法庭，用連結邀請。</p>
   <h3>v1.5.0 法院廣場</h3><p>布告欄可以挑案件、看最近判決和重審。囚車會載著最近被判紅方勝的證物經過，還有鴿子和珍奶攤。</p>
   <h3>v1.4.0 真人同場</h3><p>真人法庭每 38 秒開一案，可以看到其他人跑位和舉牌。今日一案每天換題，統計真人選了哪一邊。</p>
   <h3>v1.3.0 AI 書記官</h3><p>自己寫的案件，由 Claude 讀懂後寫出專屬辯詞、判決和舉牌短句。案件從 12 個增加到 40 個。</p>
   <h3>v1.2.0 邊聽邊跑</h3><p>辯論時就能跑位和改變心意，舉牌可以自己寫字，新增判決書圖片和判案風格。</p>
-  <h3>v1.0.0 單人版</h3><p>兩扇門、三種案件、跑位投票。</p><h3>資料怎麼用</h3><p>紀錄存在你的瀏覽器。<span id="iDay">今日一案的選擇會存下來計算比例；</span>真人法庭會把你的位置、動作和牌子上的字傳給在場的人。</p>
+  <h3>v1.0.0 單人版</h3><p>兩扇門、三種案件、跑位投票。</p><h3>資料怎麼用</h3><p>紀錄存在你的瀏覽器。<span id="iDay">庭期的選擇會存下來計算票數；</span>真人法庭會把你的位置、動作和牌子上的字傳給在場的人。</p>
   <div class="row"><button class="blue" data-close>關閉</button></div></div></div>
 <div class="dlg" id="dLog" hidden><div class="sheet"><h2 id="lR"></h2><p id="lN"></p><div class="stats" id="lS"></div><h3 id="lT"></h3><p id="lTd"></p><h3>我提告的案件</h3><div id="lM"></div><div class="row"><button class="blue" data-close>關閉</button></div></div></div>
 
 <script src="vendor/three.min.js"></script>
-<script src="net.js"></script>
+<script src="net.js?v=180"></script>
 <script>
 {
 const $=i=>document.getElementById(i),T=window.THREE,R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -253,10 +265,11 @@ CASES.push(...[
 /* ---------- 紀錄 ---------- */
 const KEY='petty-court-1';let S={n:0,min:0,tix:1,mine:[],seen:[],snd:1,ia:0,ib:0,ea:0,eb:0,sg:0,log:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
-{const D={n:0,min:0,tix:1,ia:0,ib:0,ea:0,eb:0,sg:0};for(const k in D)if(!Number.isFinite(S[k])||S[k]<0)S[k]=D[k];const ok=v=>v&&typeof v==='object'&&KIND[v.k]&&typeof v.t==='string';S.mine=Array.isArray(S.mine)?S.mine.filter(ok):[];S.log=Array.isArray(S.log)?S.log.filter(ok):[];S.seen=Array.isArray(S.seen)?S.seen:[];S.nick=typeof S.nick==='string'?S.nick.slice(0,6):''}
+{const D={n:0,min:0,tix:1,ia:0,ib:0,ea:0,eb:0,sg:0};for(const k in D)if(!Number.isFinite(S[k])||S[k]<0)S[k]=D[k];const ok=v=>v&&typeof v==='object'&&KIND[v.k]&&typeof v.t==='string';S.mine=Array.isArray(S.mine)?S.mine.filter(ok):[];S.log=Array.isArray(S.log)?S.log.filter(ok):[];S.seen=Array.isArray(S.seen)?S.seen:[];if(!S.got||typeof S.got!=='object'||Array.isArray(S.got)){S.got={};S.rk=[0,1,2,4,5][[3,8,15,30].filter(x=>S.n>=x).length];S.dc=0;S.ld=0;for(const i of S.seen)S.got[i]=1;for(const v of S.log)if(v.id)S.got[v.id]=v.w}for(const i in S.got)if(!CASES.some(c=>c.id===i))delete S.got[i];else S.got[i]=S.got[i]<0?-1:1;for(const k of['rk','dc','ld'])if(!Number.isFinite(S[k]))S[k]=0;S.rk=Math.max(0,Math.min(5,S.rk|0));if(!S.sv||typeof S.sv!=='object')S.sv={};if(!S.sk||!Number.isFinite(S.sk.n)||!Number.isFinite(S.sk.d))S.sk={d:0,n:0};if(!/^[0-9a-f]{16}$/.test(S.uid))S.uid=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');S.nick=typeof S.nick==='string'?S.nick.slice(0,6):''}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const RANK=[[0,'路人'],[3,'見習陪審員'],[8,'正式陪審員'],[15,'首席陪審員'],[30,'大法官']];
-const rank=()=>RANK.findLastIndex?RANK.findLastIndex(r=>S.n>=r[0]):RANK.filter(r=>S.n>=r[0]).length-1;
+// [審過案數, 出庭天數, 頭銜]
+const RANK=[[0,0,'路人'],[3,1,'見習陪審員'],[12,2,'正式陪審員'],[30,4,'資深陪審員'],[60,7,'首席陪審員'],[100,12,'大法官']];
+const rank=()=>Math.max(S.rk,RANK.filter(r=>S.n>=r[0]&&S.dc>=r[1]).length-1);
 const NAME=pick(['理性的','月底的','猶豫的','剛下班的','沒睡飽的','誠實的','路過的','講義氣的'])+pick(['吐司','錢包','拖鞋','珍珠','水餃','雨傘','仙人掌','便當']);
 
 /* ---------- 聲音 ---------- */
@@ -434,7 +447,7 @@ function evidence(c){
 /* ---------- 陪審員、彩帶 ---------- */
 const ALL=Array.from({length:24},()=>{const p=person();court.add(p.g);return p});
 let npcs=ALL,live=null;const boss=()=>!live||live.host,rem=()=>live?[...live.rem.values()].map(o=>o.p):[];
-let me;const buildMe=()=>{const old=me,r=rank();me=person({skin:'#ffd9b8',cloth:r>2?'#3a1d12':'#ffd05a',hair:'#5a3020',hat:r>0?6:0});me.sp=4.6;
+let me;const buildMe=()=>{const old=me,r=rank();me=person({skin:'#ffd9b8',cloth:r>3?'#3a1d12':r>2?'#2456cc':'#ffd05a',hair:'#5a3020',hat:r>0?6:0});me.sp=4.6;
   me.sign={visible:false};const rg=new T.Mesh(new T.RingGeometry(.4,.55,32),new T.MeshBasicMaterial({color:'#fff'}));rg.rotation.x=-Math.PI/2;rg.position.y=.045;me.g.add(rg);me.ring=rg;
   const a=M(P(new T.ConeGeometry(.15,.26,4),'#3a1d12',0,0,0,Math.PI),P(new T.ConeGeometry(.1,.18,4),'#fff',0,.01,.0,Math.PI));a.castShadow=false;me.g.add(a);me.arrow=a;
   if(old){me.g.position.copy(old.g.position);me.tx=old.tx;me.tz=old.tz;wipeObj(old.g)}};
@@ -445,7 +458,7 @@ const boom=()=>{if(calm)return;cd.forEach(c=>Object.assign(c,{x:R(-5,5),y:R(5,10
 
 /* ---------- 流程 ---------- */
 let mode='lobby',phase='',pt=0,left=0,used=[],myTxt='',custom='',tix3=3,won=0,npcT=0,zoom=1,snap=null,beat=0,sideWas=0,warned=false,cur=null,ev=null,lines=[],li=0,secs=12,keys={},shake=0,evV=0,busy=false,lastTick=0,signCd=0,queue=[],result=null;
-const show=(id,on)=>$(id).hidden=!on,dlgs=['dWait','dForm','dPre','dHelp','dVer','dLog','dSign','dCard','dInfo','dBoard','dRoom'],closeAll=()=>dlgs.forEach(d=>{if(!(live&&d==='dCard'))show(d,false)}),open_=()=>dlgs.some(d=>!$(d).hidden);
+const show=(id,on)=>$(id).hidden=!on,dlgs=['dWait','dForm','dPre','dHelp','dVer','dLog','dSign','dCard','dInfo','dBoard','dRoom','dDay','dBell','dDex'],closeAll=()=>dlgs.forEach(d=>{if(!(live&&d==='dCard'))show(d,false)}),open_=()=>dlgs.some(d=>!$(d).hidden);
 const wipe=f=>{if(busy)return;busy=true;$('wipe').classList.add('on');setTimeout(()=>{f();fit();setTimeout(()=>{$('wipe').classList.remove('on');busy=false},120)},calm?0:400)};
 const lobbyUI=()=>{const left=3-S.n%3;$('tick').textContent=S.tix>0?`訴狀 ${S.tix} 張可用`:`再審 ${left} 案換一張訴狀`;dayUI();roomUI()};
 function toLobby(){mode='lobby';phase='';closeAll();lobby.visible=true;court.visible=false;show('lobby',true);show('court',false);show('bOut',false);show('bLog',true);lobby.add(me.g);me.g.position.set(0,0,2.2);me.tx=0;me.tz=2.2;paperUI();loadVan();me.g.rotation.y=0;me.et=0;me.sign.visible=false;me.g.scale.setScalar(1.15);doors.forEach(d=>d.open=0);lobbyUI();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
@@ -455,12 +468,12 @@ function startCase(c){
   if(ev){ev.removeFromParent();ev.traverse(o=>{o.geometry?.dispose();if(o.material&&o.material!==MAT){o.material.map?.dispose();o.material.dispose()}})}
   ev=evidence(c);ev.position.set(0,11,-2.3);court.add(ev);evV=0;cage.visible=conf.visible=false;tix3=3;used=[];custom='';won=0;npcT=1.5;snap=null;zoom=1;sideWas=0;warned=false;boards.forEach(b=>b.t=0);yes.forEach(b=>b.t=0);
   const k=KIND[c.k];signs.children.slice().forEach(wipeObj);[[-4.3,k.a,'#d93a2b'],[4.3,k.b,'#2456cc']].forEach(([x,t,col])=>{const l=label(t,1.6,.72,'#ffffff',col,220);l.position.set(x,.5,-2.095);signs.add(l)});
-  $('cKind').textContent=`${c.daily?'今日一案・':''}${k.n}${c.own?'・你的案件':''}`;$('cT').textContent=c.t;$('cW').textContent=(c.price?`標價 ${c.price.toLocaleString('en-US')} 元。`:'')+c.w;
+  $('cKind').textContent=`${c.slot?SLOT[c.slot.split('-')[1]][2]+'・':''}${k.n}${c.guest?'・朋友的案件':c.own?'・你的案件':''}`;$('cT').textContent=c.t;$('cW').textContent=(c.price?`標價 ${c.price.toLocaleString('en-US')} 元。`:'')+c.w;
   $('lA').textContent=k.a;$('lB').textContent=k.b;$('goA').textContent=k.a;$('goB').textContent=k.b;$('me').textContent='你・'+(live?myName():S.nick||NAME);
   court.add(me.g);me.g.scale.setScalar(1.12);me.g.position.set(0,0,4.6);me.tx=0;me.tz=3.4;me.et=0;me.sign.visible=false;
   npcs.forEach((p,i)=>{p.side=0;p.et=0;p.lock=R(.2,1);p.go=0;p.wv=i%4===3;p.g.position.set(R(-1,1),0,7+R(0,3));p.tx=(i%6-2.5)*1.25+R(-.2,.2);p.tz=1+(i/6|0)*1.15+R(-.2,.2);p.sp=R(2.4,3.6)});
   lines=[['p',c.p[0]],['d',c.d[0]],['p',c.p[1]],['d',c.d[1]]];li=-1;show('cap',true);$('cap').className='';show('tally',false);show('say',false);show('skip',!live);show('ctl',true);show('act',true);show('emo',false);show('me',true);show('sides',true);pickTxt();
-  if(!live)try{history.replaceState(null,'',c.own?location.pathname+location.search:'#case-'+c.id)}catch{}
+  if(!live)try{history.replaceState(null,'',c.guest?c.url:c.own?location.pathname+location.search:'#case-'+c.id)}catch{}
   phase='drop';pt=0;
 }
 const dur=l=>Math.max(2.5,l[1].length*.115+.55),LEAN=()=>.5+(cur.lean-.5)*.6,FINAL=5.5;
@@ -502,33 +515,36 @@ function reveal(){
   const {a,b,mine,win,tie}=result,late=live?.late,k=KIND[cur.k],tot=a+b;
   if(win<0){cage.visible=true;cage.position.set(0,9,-2.3);sfx.jail()}else{boom();sfx.win()}
   npcs.forEach(p=>emote(p,p.side===win?'jump':pick(['no','flop','no']),p.side===win?3:1.8));if(mine)emote(me,mine===win?'jump':'no',2.4);
-  const r0=rank();if(!late){S.n++;if(S.n%3===0)S.tix++}if(!cur.own&&!S.seen.includes(cur.id))S.seen.push(cur.id);
-  if(cur.daily)daily(mine);
+  const r0=rank();if(!late){S.n++;if(S.n%3===0)S.tix++}if(S.ld!==dayNo()){S.ld=dayNo();S.dc++}const nw=!cur.own&&!(cur.id in S.got);if(!cur.own)S.got[cur.id]=win;if(!cur.own&&!S.seen.includes(cur.id))S.seen.push(cur.id);
+  show('vDay',false);if(cur.slot)slotVote(cur.slot,mine);if(cur.ask)askVote(cur.ask,mine);show('vAsk',!!(NET&&cur.own&&!cur.guest&&cur.src));
   const few=mine&&mine!==win;if(few)S.min++;if(mine)S[(cur.k==='item'?'i':'e')+(mine<0?'a':'b')]++;show('emo',true);
   if(!late){S.log.unshift({id:cur.own?'':cur.id,o:cur.o,x:cur.txt||'',t:cur.t,k:cur.k,w:win,a,b,m:mine});S.log.length=Math.min(S.log.length,12);fresh=true}
-  if(cur.own){S.mine.unshift({t:cur.t,k:cur.k,price:cur.price||0,v:win<0?k.ga:k.gb,r:''});S.mine.length=Math.min(S.mine.length,20)}
+  if(cur.own&&!cur.guest){S.mine.unshift({q:cur.src||'',t:cur.t,k:cur.k,price:cur.price||0,v:win<0?k.ga:k.gb,r:''});S.mine.length=Math.min(S.mine.length,20)}
   save();const up=rank()>r0;if(up)buildMe();
   $('vK').textContent=k.n+'判決書';$('vT').textContent=cur.t;$('stamp').textContent=win<0?k.a:k.b;$('stamp').style.color=win<0?'var(--red)':'var(--blue)';
   $('bA').style.width=a/tot*100+'%';$('bB').style.width=b/tot*100+'%';$('bA').textContent=a?`${k.a} ${a}`:'';$('bB').textContent=b?`${k.b} ${b}`:'';
   $('vS').textContent=win<0?cur.ga:cur.gb;
-  $('vNote').textContent=[tie?'票數相同，由撲滿法官投下關鍵一票。':'',won?`你的牌子說服了 ${won} 個人。`:'',mine?few?'你站在人少的那邊，獲得「不同意見書」一枚。':'你和多數陪審員站在同一邊。':'你站在中間，這次算棄權。',up?`你升為${RANK[rank()][1]}，角色換上新裝。`:'',late?'這案你中途進場，不列入紀錄。':S.n%3===0?'審滿 3 案，獲得一張訴狀。':'',S.n===10?'判案風格出爐了，到「我的紀錄」看看。':''].filter(Boolean).join(' ');
-  $('vCopy').textContent='複製文字';if(!cur.daily)show('vDay',false);const own=cur;
+  $('vNote').textContent=[tie?'票數相同，由撲滿法官投下關鍵一票。':'',won?`你的牌子說服了 ${won} 個人。`:'',nw?`新證物收進圖鑑（${Object.keys(S.got).length}／${CASES.length}）。`:'',mine?few?'你站在人少的那邊，獲得「不同意見書」一枚。':'你和多數陪審員站在同一邊。':'你站在中間，這次算棄權。',up?`你升為${RANK[rank()][2]}，角色換上新裝。`:'',late?'這案你中途進場，不列入紀錄。':S.n%3===0?'審滿 3 案，獲得一張訴狀。':'',S.n===10?'判案風格出爐了，到「我的紀錄」看看。':''].filter(Boolean).join(' ');
+  $('vCopy').textContent='複製文字';const own=cur;
   setTimeout(()=>{if(phase==='end'&&mode==='court'&&cur===own){show('ctl',false);show('tally',false);show('me',false);show('cap',false);$('vNext').disabled=!!live;$('vNext').textContent='下一案';show('dVer',$('dCard').hidden)}},calm?600:3400);
 }
-let copyTxt='';const mkTxt=()=>{const k=KIND[cur.k],{a,b,win}=result,t=`【小事法庭判決書】\n案由：${cur.t}\n判決：${win<0?k.a:k.b}（${k.a} ${a} 票，${k.b} ${b} 票）\n${win<0?cur.ga:cur.gb}`;return NET?`${t}\n換你來審：${location.origin+location.pathname}${cur.id&&!cur.own?'#case-'+cur.id:''}`:t};
+const caseUrl=()=>SITE+(cur.guest?cur.url:cur.own?(cur.src?'#ask-'+cur.src:''):'#case-'+cur.id);let copyTxt='';const mkTxt=()=>{const k=KIND[cur.k],{a,b,win}=result,t=`【小事法庭判決書】\n案由：${cur.t}\n判決：${win<0?k.a:k.b}（${k.a} ${a} 票，${k.b} ${b} 票）\n${win<0?cur.ga:cur.gb}`;return NET?`${t}\n換你來審：${caseUrl()}`:t};
 $('vCopy').onclick=async()=>{try{await navigator.clipboard.writeText(copyTxt);$('vCopy').textContent='已複製'}catch{$('vCopy').textContent='無法複製，請截圖'}};
 function shoot(x,y,z,d){const c=new T.PerspectiveCamera(32,W/H,.1,80),a=W/H;if(a<1)c.fov=2*Math.atan(Math.tan(16*Math.PI/180)/a)*180/Math.PI;c.position.set(x,y+2,z+d+1.6);c.lookAt(x,y-.1,z);c.updateProjectionMatrix();ren.render(scene,c);const q=document.createElement('canvas'),g=$('gl'),m=Math.min(g.width,g.height);q.width=960;q.height=760;const w=m,h=m*760/960;q.getContext('2d').drawImage(g,(g.width-w)/2,(g.height-h)/2,w,h,0,0,960,760);return q}
-async function card(){const k=KIND[cur.k],{a,b,win}=result,col=win<0?'#d93a2b':'#2456cc',q=document.createElement('canvas'),x=q.getContext('2d'),say=result.t0,txt=win<0?cur.ga:cur.gb,F=n=>`${n}px Huninn,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`;q.width=1080;q.height=1440;
-  try{await document.fonts.load('40px Huninn','小事法庭判決書票大找律師我們關鍵意見'+cur.t+txt+say+k.a+k.b)}catch{}
+async function card(){const k=KIND[cur.k],{a,b,win}=result,col=win<0?'#d93a2b':'#2456cc',q=document.createElement('canvas'),x=q.getContext('2d'),say=result.t0,m0=result.mine,sm=(m0<0?a:b)-1,agree=!m0?'我這次棄權，換你來決定。':sm<1?`我選「${m0<0?k.a:k.b}」，全場只有我。`:`我選「${m0<0?k.a:k.b}」，和 ${sm} 位陪審員一樣。`,txt=win<0?cur.ga:cur.gb,F=n=>`${n}px Huninn,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`;q.width=1080;q.height=1620;
+  try{await document.fonts.load('40px Huninn','小事法庭判決書票大找律師我們關鍵意見選和位陪審員一樣棄權換你來決定全場只有這案掃碼舉的牌子：'+cur.t+txt+say+k.a+k.b)}catch{}
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)},line=(t,X,Y,n,c,al='left',mw=960)=>{let z=n;do{x.font=F(z);z-=2}while(x.measureText(t).width>mw&&z>24);x.fillStyle=c;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(t,X,Y)};
-  x.fillStyle='#ffd05a';x.fillRect(0,0,1080,1440);line('小事法庭判決書',60,96,38,'#3a1d12');line(cur.t,60,178,72,'#3a1d12');
+  x.fillStyle='#ffd05a';x.fillRect(0,0,1080,1620);line('小事法庭判決書',60,96,38,'#3a1d12');line(cur.t,60,178,72,'#3a1d12');
   x.save();rr(60,218,960,700,36);x.clip();snap?x.drawImage(snap,60,190,960,760):(x.fillStyle='#c98343',x.fillRect(60,218,960,700));x.restore();
   x.save();x.translate(840,850);x.rotate(-.13);x.font=F(84);const sw=Math.max(230,x.measureText(k[win<0?'a':'b']).width+70);x.fillStyle='#fffaf0';rr(-sw/2,-75,sw,150,24);x.fill();x.lineWidth=10;x.strokeStyle=col;x.stroke();line(k[win<0?'a':'b'],0,30,84,col,'center');x.restore();
   const t=a+b,wa=Math.max(200,Math.min(760,960*a/t));x.save();rr(60,958,960,84,22);x.clip();x.fillStyle='#d93a2b';x.fillRect(60,958,wa,84);x.fillStyle='#2456cc';x.fillRect(60+wa,958,960-wa,84);x.restore();line(`${k.a} ${a}`,60+wa/2,1014,40,'#fff','center',wa-20);line(`${k.b} ${b}`,60+wa+(960-wa)/2,1014,40,'#fff','center',940-wa);
   x.font=F(46);x.fillStyle='#3a1d12';x.textAlign='left';let row='',Y=1118;for(const ch of txt){if(x.measureText(row+ch).width>960&&!/[，。、！？」]/.test(ch)){x.fillText(row,60,Y);row='';Y+=66}row+=ch}x.fillText(row,60,Y);
-  if(say)line(`我舉的牌子：「${say}」`,60,1330,36,'#8a4c28');line('大事找律師，小事找我們',60,1392,32,'#3a1d12');return q}
+  const qr=await qrOf(cur.own?SITE:caseUrl()),mw=qr?690:960;line(agree,60,1382,42,'#3a1d12','left',mw);if(say)line(`我舉的牌子：「${say}」`,60,1442,36,'#8a4c28','left',mw);line('大事找律師，小事找我們',60,1530,32,'#3a1d12','left',mw);line(qr?'掃碼換你來審':SITE.replace(/^https:\/\//,''),60,1576,32,'#3a1d12','left',mw);
+  if(qr){const n=qr.getModuleCount(),z=Math.floor(224/n),w=z*n,X=1020-w-18,Y=1322;x.fillStyle='#fff';rr(X-18,Y,w+36,w+36,18);x.fill();x.fillStyle='#3a1d12';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))x.fillRect(X+j*z,Y+18+i*z,z,z)}return q}
+const qrOf=async t=>{if(!NET)return null;try{if(!window.qrcode)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='vendor/qrcode.js';e.onload=ok;e.onerror=no;document.head.append(e)});const q=window.qrcode(0,'M');q.addData(t);q.make();return q}catch{return null}};
+$('cSend').onclick=async()=>{try{await navigator.share({files:[new File([blob],'judgment.png',{type:'image/png'})],text:copyTxt})}catch(e){if(e.name!=='AbortError')$('cHint').textContent='這個瀏覽器不能直接分享，請先存圖片。'}};
 let blob=null,dl=null;window.claude?.use?.('downloads').then(d=>{dl=d;show('cSave',!!d)}).catch(()=>{});
-$('vImg').onclick=async()=>{copyTxt=mkTxt();$('vCopy').textContent='複製文字';const q=await card();$('shot').src=q.toDataURL('image/png');q.toBlob(b=>blob=b);show('dVer',false);show('dCard',true)};
+$('vImg').onclick=async()=>{copyTxt=mkTxt();$('vCopy').textContent='複製文字';const q=await card();$('shot').src=q.toDataURL('image/png');q.toBlob(b=>{blob=b;let ok=false;try{ok=NET&&navigator.canShare?.({files:[new File([b],'a.png',{type:'image/png'})]})}catch{}show('cSend',!!ok)});show('dVer',false);show('dCard',true)};
 $('cBack').onclick=()=>{show('dCard',false);if(phase==='end')show('dVer',true)};
 $('cSave').onclick=async()=>{try{await dl.save({filename:'小事法庭判決書.png',data:blob});$('cHint').textContent='已送出儲存。'}catch{$('cHint').textContent='沒有存成功，請改用長按圖片，或按右鍵儲存。'}};
 const style=()=>{const i=S.ia+S.ib,e=S.ea+S.eb,n=i+e,f=(a,b)=>b?a/b:0;if(n<10)return null;
@@ -568,7 +584,7 @@ function syncPeers(){
   const n=Math.max(6,24-live.rem.size);npcs=ALL.slice(0,n);ALL.forEach((p,i)=>p.g.visible=i<n);roomUI()}
 function liveTick(){
   const now=tnow()/1000,r=Math.floor(now/CY),w=now-r*CY;
-  if(r!==live.r){live.late=live.r<0&&w>17;live.r=r;live.e=0;syncPeers();startCase(CASES[(r*7+3)%CASES.length]);roomUI()}
+  if(r!==live.r){live.late=live.r<0&&w>17;live.r=r;live.e=0;syncPeers();startCase(liveCase(r));roomUI()}
   quiet=w-live.e>1;let g=0;while(live.e<w-.001&&g++<1300){const d=Math.min(1/30,w-live.e);live.e+=d;step(d,clock+=d)}quiet=false;
   if(!live.host&&typeof live.hostP?.np==='string'&&live.hostP.lv===r&&/talk|vote/.test(phase))npcs.forEach((p,i)=>{const s={a:-1,b:1}[live.hostP.np[i]]||0;if(s&&s!==p.side)choose(p,s)});
   if(!$('dVer').hidden)$('vNext').textContent=`${Math.ceil(CY-w)} 秒後下一案`;
@@ -587,14 +603,52 @@ const note=t=>{$('nt').textContent=t;show('nt',true);clearTimeout(note.t);note.t
 
 /* ---------- 今日一案（以台灣時間換日） ---------- */
 let db=null,uid=null,cloud=false,ask=null;
-const today=()=>new Date(Date.now()+288e5).toISOString().slice(0,10),dayNo=()=>Math.floor((Date.now()+288e5)/864e5);
-const dayUI=()=>$('bDay').textContent=S.day===today()?'今日一案（已投）':'今日一案';
-$('bDay').onclick=()=>wipe(()=>startCase({...CASES[(dayNo()*11+5)%CASES.length],daily:1}));
-async function daily(mine){const d=today(),first=mine&&S.day!==d;if(first){S.day=d;S.dayS=mine;save()}const side=S.day===d?S.dayS:mine,add=t=>{$('vDay').textContent=t;show('vDay',true)};
-  if(!side)return add('這次棄權，今天還可以再投一次。');if(!db||!uid)return add('目前連不到大家的統計，這一票只記在你的瀏覽器。');
-  try{if(first)await db.doc('votes/'+uid).set({day:d,side});const q=await db.collection('votes').where('day','==',d).limit(1000).get(),v=q.docs.map(x=>x.data().side).filter(x=>x===1||x===-1),same=v.filter(x=>x===side).length;
-    add((first?'':'今天的票已經投過，以第一次為準。')+(v.length<2?'你是今天第一位投票的真人，晚點再回來看結果。':`今天有 ${v.length} 位真人投票，${Math.round(same/v.length*100)}% 和你站同一邊。`))}
-  catch{add('這一票沒有存進大家的統計，只記在你的瀏覽器。')}}
+const dayNo=()=>Math.floor((tnow()+288e5)/864e5),dayUI=()=>{const n=nextSlot(),o=openSlots(),w=o.filter(i=>!S.sv[dayNo()+'-'+i]).length;$('bDay').textContent=w?`庭期（${w} 案待審）`:`下一庭 ${SLOT[n][3]}`;$('bDex').textContent=`圖鑑 ${Object.keys(S.got).length}／${CASES.length}`};
+// 每天四庭，全部用台灣時間：[時, 分, 名稱, 顯示]
+const SLOT=[[9,0,'早安庭','09:00'],[12,30,'午休庭','12:30'],[18,30,'下班庭','18:30'],[21,30,'宵夜庭','21:30']],SITE=NET?location.origin+location.pathname:'https://a6668793.github.io/petty-court/';
+const mins=()=>((tnow()+288e5)%864e5)/6e4,openSlots=()=>[0,1,2,3].filter(i=>mins()>=SLOT[i][0]*60+SLOT[i][1]),nextSlot=()=>openSlots().length%4;
+const slotCase=(d,i)=>({...CASES[((d*4+i)*7+5)%CASES.length],slot:d+'-'+i});
+// 準點後 5 分鐘，公開法庭隔一案就審這一庭的案件
+function liveCase(r){const t=r*CY*1000+288e5,d=Math.floor(t/864e5),m=(t%864e5)/6e4,i=SLOT.findIndex(x=>m>=x[0]*60+x[1]&&m<x[0]*60+x[1]+5);if(i>=0&&(!NET||rname==='public')&&Math.floor((m-SLOT[i][0]*60-SLOT[i][1])*60/CY)%2===0)return slotCase(d,i);return CASES[(r*7+3)%CASES.length]}
+// 票箱：網站版走公共轉接站，Claude 版走資料庫
+const POLL={async cast(k,v,days){if(NET)return NET.cast(k,S.uid,v,days);if(!db||!uid)throw 0;return db.doc('votes/'+uid).set({v:S.sv})},
+  async read(ks){if(NET)return NET.read(ks);if(!db)throw 0;const q=await db.collection('votes').limit(1000).get(),o={};for(const k of ks){o[k]={a:0,b:0};q.docs.forEach(x=>{const v=x.data().v?.[k];if(v===-1)o[k].a++;else if(v===1)o[k].b++})}return o}};
+const streak=()=>S.sk.d>=dayNo()-1?S.sk.n:0,addDay=t=>{$('vDay').textContent=t;show('vDay',true)};
+async function slotVote(k,mine){const own=cur,d=+k.split('-')[0],say=t=>{if(cur===own)addDay(t)};if(S.sv[k])return say('這一庭你已經投過，以第一次為準。');if(!mine)return say('這次棄權，今天半夜 12 點前還可以再投。');if(d!==dayNo())return say('這一庭已經結束，這票不計入統計。');
+  S.sv[k]=mine;for(const x in S.sv)if(+x.split('-')[0]<d-2)delete S.sv[x];if(S.sk.d!==d)S.sk={d,n:S.sk.d===d-1?S.sk.n+1:1};save();
+  const sk=S.sk.n>1?`連續出庭 ${S.sk.n} 天。`:'';say(sk+'正在送出你的一票…');
+  try{await POLL.cast(k,mine,3)}catch{delete S.sv[k];save();return say('連不到票箱，這票沒有送出。今天半夜 12 點前可以從「庭期」再投一次。')}
+  let n=0;try{const q=(await POLL.read([k]))[k];n=q.a+q.b}catch{}say(sk+(n>1?`目前 ${n} 位真人投過，`:'')+'明天公布大家選了哪邊。')}
+async function askVote(id,mine){const own=cur,say=t=>{if(cur===own)addDay(t)};if(!mine)return say('你棄權了，朋友收不到這次的意見。');say('正在把你的一票送給朋友…');try{await POLL.cast('q'+id,mine,14);say('你的一票已經送給提問的朋友。')}catch{say('連不到票箱，請直接把判決書傳給朋友。')}}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},voteBar=(k,q)=>{const n=q.a+q.b,d=el('div','vote');[[q.a,'red',k.a],[q.b,'blue',k.b]].forEach(([v,c,t])=>{if(!v)return;const i=el('i',c,`${t} ${v}`);i.style.width=v/n*100+'%';d.append(i)});return d};
+function dayDlg(){const d=dayNo(),o=openSlots();$('yS').textContent=streak()?`你連續出庭 ${streak()} 天${S.sk.d===d?'。':'，今天投一案就能接上。'}`:'每天投一案，就會開始累積連續出庭天數。';
+  $('yT').replaceChildren(...SLOT.map((x,i)=>{const c=slotCase(d,i),k=KIND[c.k],p=el('div','post'),m=el('div'),v=S.sv[c.slot],on=o.includes(i);m.append(el('span','',on?c.t:x[2]),el('small','',on?`${x[2]}・${k.n}`:`${k.n}，準時揭曉`));p.append(el('time','',x[3]),m);
+    if(on&&!v){const b=el('button','blue','審這案');b.onclick=()=>wipe(()=>startCase(c));p.append(b)}else{const b=el('b','',v?(v<0?k.a:k.b):'未開庭');b.style.color=v?(v<0?'var(--red)':'var(--blue)'):'#7a5a48';p.append(b)}return p}));
+  $('yR').replaceChildren(el('p','','正在開票…'));const ks=[0,1,2,3].map(i=>d-1+'-'+i);
+  POLL.read(ks).then(q=>{const L=ks.map((s,i)=>{const c=slotCase(d-1,i),k=KIND[c.k],t=q[s],n=t.a+t.b;if(!n)return;const p=el('div','mine'),v=S.sv[s],w=t.a===t.b?0:t.a>t.b?-1:1;p.append(el('span','',c.t),voteBar(k,t),el('small','',`${n} 位真人投票。${v?`你選了「${v<0?k.a:k.b}」${!w?'，結果平手。':v===w?'，和多數人一樣。':'，是少數派。'}`:''}`));return p}).filter(Boolean);
+    $('yR').replaceChildren(...(L.length?L:[el('p','','昨天沒有收到真人投票。今天投一案，明天就能看到結果。')]))}).catch(()=>$('yR').replaceChildren(el('p','','目前連不到票箱，晚點再打開看看。')));show('dDay',true)}
+$('bDay').onclick=()=>{if(!busy&&!me.door)dayDlg()};
+$('yB').onclick=()=>{const t0=new Date(tnow()+288e5).toISOString().slice(0,10).replace(/-/g,'');$('bT').replaceChildren(...SLOT.map((x,i)=>{const p=el('div','post'),m=el('div'),h=x[3].replace(':',''),a=el('a','','Apple'),g=el('a','','Google'),u=new URLSearchParams({action:'TEMPLATE',text:`小事法庭・${x[2]}`,dates:`${t0}T${h}00/${t0}T${String(+h+5).padStart(4,'0')}00`,ctz:'Asia/Taipei',recur:'RRULE:FREQ=DAILY',details:SITE+'#today'});
+    m.append(el('span','',x[2]),el('small','','每天'));a.href=`${SITE}cal/${i}.ics`;g.href='https://calendar.google.com/calendar/render?'+u;g.target='_blank';g.rel='noopener';if(!NET)a.target='_blank';a.setAttribute('aria-label',`${x[2]}加到 Apple 日曆`);g.setAttribute('aria-label',`${x[2]}加到 Google 日曆`);p.append(el('time','',x[3]),m,a,g);return p}));show('dDay',false);show('dBell',true)};
+$('bBk').onclick=()=>{show('dBell',false);dayDlg()};
+if(NET)NET.offset().then(o=>{if(!live){off=o;if(mode==='lobby')dayUI()}});
+let lastOpen=null;setInterval(()=>{const k=dayNo()+'-'+openSlots().length;if(lastOpen===k)return;const first=lastOpen===null;lastOpen=k;if(mode==='lobby'){dayUI();const i=openSlots().length-1;if(!first&&i>=0)note(`${SLOT[i][2]}開庭了，點「庭期」來審。`)}},5000);
+
+/* ---------- 證物圖鑑 ---------- */
+const pics={};
+function shootAll(cs){cs=cs.filter(c=>!pics[c.id]);if(!cs.length)return;let r2;try{r2=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})}catch{return}r2.setSize(152,152,false);const sc=new T.Scene(),cm=new T.PerspectiveCamera(25,1,.1,30),l=new T.DirectionalLight('#fff2d8',2.4);l.position.set(-3,6,5);sc.add(l,new T.HemisphereLight('#fff6e0','#e0a860',2.2));cm.position.set(1.3,2.5,6.1);cm.lookAt(0,1.1,0);
+  for(const c of cs){const e=evidence(c);e.rotation.y=-.15;sc.add(e);r2.render(sc,cm);pics[c.id]=r2.domElement.toDataURL();wipeObj(e)}r2.dispose();r2.forceContextLoss()}
+$('bDex').onclick=()=>{if(busy||me.door)return;const has=CASES.filter(c=>c.id in S.got);shootAll(has);$('xN').textContent=has.length===CASES.length?`全部 ${CASES.length} 件都收齊了。點一件可以重審。`:`收了 ${has.length} 件，還差 ${CASES.length-has.length} 件。每審完一個新案件，證物就會送進來。點一件可以重審。`;
+  $('xL').replaceChildren(...['item','love','pal'].flatMap(k=>{const L=CASES.filter(c=>c.k===k),g=el('div','dex'),n=L.filter(c=>c.id in S.got).length;g.append(...[...L].sort((a,b)=>(b.id in S.got)-(a.id in S.got)).map(c=>{if(!(c.id in S.got)){const d=el('div');d.append(el('b','','？'));d.title='還沒審到';return d}
+    const b=el('button',S.got[c.id]>0?'b':''),i=el('img');i.alt='';i.src=pics[c.id]||'';b.append(i,el('span','',c.t));b.title=`判決：${S.got[c.id]<0?KIND[k].a:KIND[k].b}`;b.onclick=()=>wipe(()=>startCase(c));return b}));return[el('h3','',`${KIND[k].n} ${n}／${L.length}`),g]}));show('dDex',true)};
+
+/* ---------- 把自己的問題傳給朋友投票：案情只放在連結裡，不經過伺服器 ---------- */
+const enc=a=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec=x=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+function askCase(){const m=NET&&location.hash.match(/^#ask-([\w-]{20,900})$/);if(!m)return null;try{const [i,k,t,w,p,f]=dec(m[1]);if(!/^[0-9a-f]{12}$/.test(i)||!KIND[k]||typeof t!=='string'||typeof w!=='string'||t.length<2||t.length>16||w.length<4||w.length>70||BIG.test(t+w)||PRIV.test(t+' '+w)||BAD.test(t+w))return null;return{...makeCase(k,t,w,clamp(Math.round(+p||0),0,9999999),!!f),guest:1,ask:i,url:m[0]}}catch{return null}}
+const askLink=q=>SITE+'#ask-'+q;
+async function send(text,url){if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text,url});return true}catch(e){if(e.name==='AbortError')return false}}try{await navigator.clipboard.writeText(text+'\n'+url);note('已複製，貼給朋友就能投票。')}catch{note('無法複製，請到「我的紀錄」再試一次。')}}
+const askSend=(t,q)=>send(`這件事你怎麼看？「${t}」來小事法庭幫我投一票。`,askLink(q));
+$('vAsk').onclick=()=>askSend(cur.t,cur.src);
 if(window.claude?.use){const u=n=>window.claude.use(n).catch(()=>null);
   u('sample').then(x=>{ask=x;show('aiBtn',!!x);show('aiNote',!!x)});
   Promise.all([u('db'),u('user').then(x=>x?.id().catch(()=>null))]).then(([d,i])=>{db=d;uid=i});
@@ -630,7 +684,7 @@ $('fm').onsubmit=e=>{e.preventDefault();const k=kind(),clean=s=>s.trim().replace
   if(BIG.test(t+w)){show('dForm',false);show('dHelp',true);return}
   if(t.length<2||w.length<4){$('err').textContent=t.length<2?'請先寫被告是什麼。':'案情再多寫幾個字，陪審團才聽得懂。';return}
   if(PRIV.test(t+' '+w)){$('err').textContent='看起來有姓名、帳號、電話或公司名稱，請改成不會認出人的說法。';return}
-  const soft=plea()==='soft',done=c=>{draft=c;const pr=c.price;$('pT').textContent=`${KIND[k].n}：${draft.t}`;$('pW').textContent=(pr?`標價 ${pr.toLocaleString('en-US')} 元。`:'')+draft.w;show('dForm',false);show('dWait',false);show('dPre',true)};
+  const soft=plea()==='soft',price0=pr,done=c=>{draft=c;c.src=BAD.test(t+w)?'':enc([S.uid.slice(0,4)+[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('')+'',k,t,w,price0,soft?1:0]);const pr=c.price;$('pT').textContent=`${KIND[k].n}：${draft.t}`;$('pW').textContent=(pr?`標價 ${pr.toLocaleString('en-US')} 元。`:'')+draft.w;show('dForm',false);show('dWait',false);show('dPre',true)};
   if(!ask||e.submitter?.id!=='aiBtn')return done(makeCase(k,t,w,pr,soft));
   ctl=new AbortController();const my=ctl;show('dForm',false);show('dWait',true);
   aiCase(k,t,w,pr,soft).then(c=>{if(my!==ctl)return;ctl=null;if(c==='serious'){show('dWait',false);show('dHelp',true)}else done(c)}).catch(x=>{if(my!==ctl)return;ctl=null;done(makeCase(k,t,w,pr,soft));if(x?.code!=='cancelled')note('AI 書記官這次沒能完成，先用快速範本開庭。');if(/not_granted|sampling_disabled|not_declared|capability/.test(x?.code||'')){ask=null;show('aiBtn',false);show('aiNote',false)}})};
@@ -648,10 +702,10 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{closeAll();i
 $('bBoard').onclick=goBoard;
 $('bVer').onclick=()=>show('dInfo',true);
 $('bLog').onclick=()=>{logUI();show('dLog',true)};
-function logUI(){const r=rank(),nx=RANK[r+1];$('lR').textContent=RANK[r][1];$('lN').textContent=nx?`再審 ${nx[0]-S.n} 案，升為${nx[1]}。`:'你已經是最高階的陪審員。';
+function logUI(){const r=rank(),nx=RANK[r+1];$('lR').textContent=RANK[r][2];$('lN').textContent=nx?`${[nx[0]>S.n?`再審 ${nx[0]-S.n} 案`:'',nx[1]>S.dc?`再出庭 ${nx[1]-S.dc} 天`:''].filter(Boolean).join('、')}，升為${nx[2]}。`:'你已經是最高階的陪審員。';
   const sv=S.mine.filter(m=>m.r==='no').reduce((a,m)=>a+m.price,0);const st=style();$('lT').textContent=st?`判案風格：${st[0]}`:'判案風格';$('lTd').textContent=st?st[1]:`投滿 10 票就會揭曉，還差 ${10-(S.ia+S.ib+S.ea+S.eb)} 票。`;$('lS').innerHTML=[[S.n,'審過的案件'],[S.min,'不同意見書'],[sv.toLocaleString('en-US'),'忍住省下（元）']].map(([a,b])=>`<div><b class="num" style="font-weight:400">${a}</b><span>${b}</span></div>`).join('');
   const L=$('lM');L.replaceChildren();if(!S.mine.length)L.append('還沒有案件。走進紅色的門，就能寫第一張訴狀。');
-  S.mine.forEach(m=>{const d=document.createElement('div');d.className='mine';const p=document.createElement('p'),op=m.k==='item'?[['no','忍住沒買'],['yes','還是買了']]:[['yes','我說了'],['no','放下了']],got=op.find(o=>o[0]===m.r);p.textContent=`${m.t}：${m.v}${got?'。後來：'+got[1]:''}`;d.append(p);if(!got){const w=document.createElement('div');w.className='row';op.forEach(([v,t])=>{const b=document.createElement('button');b.className='plain';b.textContent=t;b.onclick=()=>{m.r=v;save();logUI()};w.append(b)});d.append(w)}L.append(d)})}
+  S.mine.forEach(m=>{const d=document.createElement('div');d.className='mine';const p=document.createElement('p'),op=m.k==='item'?[['no','忍住沒買'],['yes','還是買了']]:[['yes','我說了'],['no','放下了']],got=op.find(o=>o[0]===m.r);p.textContent=`${m.t}：${m.v}${got?'。後來：'+got[1]:''}`;d.append(p);if(!got){const w=document.createElement('div');w.className='row';op.forEach(([v,t])=>{const b=document.createElement('button');b.className='plain';b.textContent=t;b.onclick=()=>{m.r=v;save();logUI()};w.append(b)});d.append(w)}if(NET&&typeof m.q==='string'&&/^[\w-]{20,900}$/.test(m.q)){const w=el('div','row'),a=el('button','plain','傳給朋友投票'),b=el('button','plain','看朋友的票'),x=el('div');a.type=b.type='button';a.onclick=()=>askSend(m.t,m.q);b.onclick=async()=>{x.replaceChildren(el('p','','正在開票…'));try{const id='q'+dec(m.q)[0],v=(await POLL.read([id]))[id];x.replaceChildren(...(v.a+v.b?[voteBar(KIND[m.k],v),el('small','',`${v.a+v.b} 位朋友投過票。`)]:[el('p','','還沒有朋友投票，票會保留 14 天左右。')]))}catch{x.replaceChildren(el('p','','目前連不到票箱，晚點再試。'))}};w.append(a,b);d.append(w,x)}L.append(d)})}
 
 /* ---------- 操作 ---------- */
 const ray=new T.Raycaster(),flr=new T.Plane(new T.Vector3(0,1,0),0),V=new T.Vector3();let drag=false;
@@ -659,7 +713,7 @@ const aim=e=>{const r=$('gl').getBoundingClientRect();ray.setFromCamera({x:(e.cl
   if(mode==='lobby'){if(V.z<-1&&Math.abs(Math.abs(V.x)-2.72)<1.8)return enter(Math.sign(V.x));me.tx=clamp(V.x,-5,5);me.tz=clamp(V.z,-1,5.5)}else if(phase!=='slam'&&phase!=='end'){me.tx=clamp(V.x,-5,5);me.tz=clamp(V.z,-.4,5.3)}};
 $('gl').onpointerdown=e=>{drag=true;aim(e)};addEventListener('pointerup',()=>drag=false);addEventListener('pointercancel',()=>drag=false);$('gl').onpointermove=e=>{if(drag&&mode==='court')aim(e)};
 const KM={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'n',s:'n'};
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'&&['dLog','dInfo','dBoard','dRoom'].some(i=>!$(i).hidden))return closeAll();if(open_())return;const k=KM[e.key]||KM[e.key.toLowerCase()];if(k){keys[k]=1;e.preventDefault()}if(e.key==='1')raise();const m=[,'clap','no','flop'][+e.key-1];if(m)doEmote(m)});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'&&['dLog','dInfo','dBoard','dRoom','dDay','dBell','dDex'].some(i=>!$(i).hidden))return closeAll();if(open_())return;const k=KM[e.key]||KM[e.key.toLowerCase()];if(k){keys[k]=1;e.preventDefault()}if(e.key==='1')raise();const m=[,'clap','no','flop'][+e.key-1];if(m)doEmote(m)});
 addEventListener('keyup',e=>{const k=KM[e.key]||KM[e.key.toLowerCase()];if(k)keys[k]=0});addEventListener('blur',()=>keys={});
 
 const look=new T.Vector3(),dir=new T.Vector3();let W=0,H=0,base=new T.Vector3();
@@ -713,11 +767,11 @@ function frame(n){tune(n-last);const dt=clamp((n-last)/1000,0,.05);last=n;if(inn
   if(mode==='lobby'&&W){place($('dSue'),-2.72,.62,-2.6,.5,0);place($('dJury'),2.72,.62,-2.6,.5,0);place($('bBoard'),0,1.45,-3,.5,0)}
   ren.render(scene,cam);requestAnimationFrame(frame)}
 
-if(NET){$('iDay').textContent='這個網站版不統計今日一案，也沒有 AI 書記官；';}
-function boot(d){show('bBoard',true);const rm=hashRoom(),id=(location.hash.match(/^#case-(\w+)$/)||[])[1];toLobby();show('dSue',true);show('dJury',true);const c=CASES.find(x=>x.id===(d?.c||id));if(c)startCase(c);
+if(NET){$('iDay').textContent='庭期和朋友提問的投票，會用隨機代號送到公共轉接站計票，幾天後過期；你寫給朋友的案情只放在連結裡；';}
+function boot(d){show('bBoard',true);const rm=hashRoom(),ak=askCase(),badAsk=/^#ask-/.test(location.hash)&&!ak,td=location.hash==='#today',id=(location.hash.match(/^#case-(\w+)$/)||[])[1];toLobby();show('dSue',true);show('dJury',true);const c=CASES.find(x=>x.id===(d?.c||id))||ak;if(c)startCase(c);else if(badAsk)note('這個連結的案件打不開，請朋友重新傳一次。');
   if(d?.f){$(d.f.k==='item'?'k0':d.f.k==='love'?'k1':'k2').checked=true;formUI();$('fD').value=d.f.d;$('fW').value=d.f.w;$('fP').value=d.f.p}
-  fit();$('load').hidden=true;requestAnimationFrame(frame);if(rm)joinNet(rm)}
-addEventListener('hashchange',()=>{const rm=hashRoom();if(rm&&rm!==rname){if(live)return location.reload();return joinNet(rm)}const c=CASES.find(x=>'#case-'+x.id===location.hash);if(c&&c!==cur)wipe(()=>startCase(c))});
+  fit();$('load').hidden=true;requestAnimationFrame(frame);if(rm)joinNet(rm);if(td)dayDlg()}
+addEventListener('hashchange',()=>{const rm=hashRoom();if(rm&&rm!==rname){if(live)return location.reload();return joinNet(rm)}if(location.hash==='#today'&&mode==='lobby')return dayDlg();const c=CASES.find(x=>'#case-'+x.id===location.hash)||askCase();if(c&&c!==cur)wipe(()=>startCase(c))});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({c:mode==='court'&&!cur.own?cur.id:null,f:{k:kind(),d:$('fD').value,w:$('fW').value,p:$('fP').value}}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }

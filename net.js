@@ -71,7 +71,49 @@
       leave: stop
     };
   }
-  window.COURT_NET = { join, offset };
+  // 票箱：每人每案一則保留訊息，代號隨機，幾天後過期
+  const BOX = ROOT + 'poll-1/', okKey = k => /^[a-z0-9-]{3,24}$/.test(k), V5 = !window.COURT_BROKERS;
+  let box, idle;
+  async function open() {
+    await load(); clearTimeout(idle);
+    if (!box) {
+      const id = 'pv_' + Math.random().toString(16).slice(2, 14);
+      box = BROKERS.map(url => { const c = window.mqtt.connect(url, { clientId: id, clean: true, keepalive: 30, reconnectPeriod: 4000, connectTimeout: 8000, protocolVersion: V5 ? 5 : 4 }); c.on('error', () => {}); c.setMaxListeners?.(50); return c; });
+    }
+    const cs = box; idle = setTimeout(() => { cs.forEach(c => c.end(false)); if (box === cs) box = null; }, 40000);
+    // 等兩站都連上；只有一站時最多多等 2.5 秒
+    const up = c => c.connected ? Promise.resolve(c) : new Promise(ok => c.once('connect', () => ok(c)));
+    const wait = ms => new Promise(ok => setTimeout(ok, ms));
+    await Promise.race([Promise.any(cs.map(up)), wait(9000).then(() => { throw new Error('timeout'); })]);
+    await Promise.race([Promise.all(cs.map(up)), wait(2500)]);
+    return cs.filter(c => c.connected);
+  }
+  async function cast(key, uid, side, days = 3) {
+    if (!okKey(key) || !/^[0-9a-f]{16}$/.test(uid) || (side !== 1 && side !== -1)) throw new Error('vote');
+    const cs = await open(), opt = { qos: 1, retain: true };
+    if (V5) opt.properties = { messageExpiryInterval: days * 86400 };
+    await Promise.race([
+      Promise.any(cs.map(c => new Promise((ok, no) => c.publish(BOX + key + '/' + uid, String(side), opt, e => e ? no(e) : ok())))),
+      new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))
+    ]);
+  }
+  async function read(keys) {
+    keys = keys.filter(okKey);
+    const cs = await open(), got = {}; keys.forEach(k => got[k] = new Map());
+    const hear = (topic, buf) => {
+      if (!topic.startsWith(BOX)) return;
+      const [k, u] = topic.slice(BOX.length).split('/'), v = +buf.toString();
+      if (got[k] && /^[0-9a-f]{16}$/.test(u) && (v === 1 || v === -1) && got[k].size < 5000) got[k].set(u, v);
+    };
+    const ts = keys.map(k => BOX + k + '/+');
+    cs.forEach(c => { c.on('message', hear); c.subscribe(ts, { qos: 0 }); });
+    await new Promise(ok => setTimeout(ok, 2200));
+    cs.forEach(c => { c.off('message', hear); c.unsubscribe(ts); });
+    const out = {};
+    for (const k of keys) { let a = 0, b = 0; got[k].forEach(v => v < 0 ? a++ : b++); out[k] = { a, b }; }
+    return out;
+  }
+  window.COURT_NET = { join, offset, cast, read };
 
   // 網站版可以直接下載圖片
   window.claude = {
