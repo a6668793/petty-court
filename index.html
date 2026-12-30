@@ -535,6 +535,8 @@ function endVote(){
   const [a,b]=count(),mine=sideOf(me),win=a===b?(cur.lean>=.5?-1:1):a>b?-1:1;result={a,b,mine,win,tie:a===b};if(live&&live.host)live.res=[live.r,a,b,win];
   result.t0=myLast();phase='slam';pt=0;result.h=0;show('sides',false);show('act',false);show('say',false);[...npcs,me].forEach(p=>{p.tx=p.g.position.x;p.tz=p.g.position.z});
 }
+// 真人法庭：等主控的票數送到才公布，避免每個人看到不同結果
+const resIn=()=>!live||live.host||(Array.isArray(live.hostP?.res)&&live.hostP.res[0]===live.r);
 function reveal(){
   phase='end';pt=0;show('nt',false);if(live&&!live.host){const h=live.hostP?.res;if(Array.isArray(h)&&h[0]===live.r&&h.every(Number.isFinite)&&h[1]+h[2]>0)Object.assign(result,{a:h[1]|0,b:h[2]|0,win:h[3]<0?-1:1,tie:h[1]===h[2]})}
   const {a,b,mine,win,tie}=result,late=live?.late,k=KIND[cur.k],tot=a+b;
@@ -775,7 +777,7 @@ function step(dt,t){
     if(npcT<0&&left>1.6&&boss()){npcT=R(2,3.2);const s=wrong(),b=boards.slice(1).find(b=>b.t<=0),c=npcs.filter(p=>p.side===s&&p.mv<.2&&p.et<=0);if(b&&c.length){board(b,pick(c),pick(signsOf(cur.k,s)),s,1.8);const v=npcs.filter(p=>p.side===-s);if(v.length&&Math.random()<.55)sway(pick(v),s)}}
     const l=Math.max(0,Math.ceil(left));if(l!==lastTick){lastTick=l;$('sec').textContent=l;if(l<=5&&l)sfx.step()}
     const [a,b]=count();$('nA').textContent=a;$('nB').textContent=b}
-  if(phase==='slam'){if(result.h<3&&pt>.35+result.h*.42){result.h++;judge.hit=.3;shake=.4;sfx.gavel()}if(pt>1.9)reveal()}
+  if(phase==='slam'){if(result.h<3&&pt>.35+result.h*.42){result.h++;judge.hit=.3;shake=.4;sfx.gavel()}if(pt>1.9&&(resIn()||pt>4))reveal()}
   else if(phase==='end'&&cage.visible&&cage.position.y>.62){cage.position.y=Math.max(.62,cage.position.y-dt*17);if(cage.position.y===.62){shake=.5;noise(.2,.3)}}
   zoom+=((((phase==='vote'&&pt>secs-3)||phase==='slam')?(W/H<.8?.95:.88):1)-zoom)*Math.min(1,dt*2.2);if(phase==='end'&&!snap&&pt>1.3)snap=shoot(0,1.75,-2.3,5.2);
   if(phase==='end'&&result.win>0)ev.position.y=.62+Math.abs(Math.sin(t*5))*.35;
